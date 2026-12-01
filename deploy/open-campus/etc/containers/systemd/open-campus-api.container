@@ -1,0 +1,21 @@
+[Unit]
+Description=Open Campus API
+
+[Container]
+Image=localhost/open-campus-server:ncut-check
+Pull=never
+ContainerName=open-campus-api
+Network=open-campus-private.network
+DropCapability=all
+EnvironmentFile=/etc/open-campus/server.env
+Volume=open-campus-data.volume:/var/lib/open-campus
+HealthCmd=curl -fsS http://127.0.0.1:3000/health
+HealthInterval=30s
+HealthTimeout=3s
+
+[Service]
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

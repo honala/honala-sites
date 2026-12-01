@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>hello.honala.xyz</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh;display:grid;place-items:center;padding:24px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;
+    background:#0a0a0c;color:#e8e8ea;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(120,90,255,.18), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(255,90,150,.14), transparent 45%);
+  }
+  .card{
+    width:100%;max-width:520px;padding:40px 36px;border-radius:20px;
+    background:rgba(255,255,255,.035);
+    border:1px solid rgba(255,255,255,.09);
+    backdrop-filter:blur(12px);
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;letter-spacing:.5px;color:#7ee2b8;
+    background:rgba(126,226,184,.1);border:1px solid rgba(126,226,184,.25);
+    padding:5px 11px;border-radius:999px;margin-bottom:22px;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:#7ee2b8;box-shadow:0 0 8px #7ee2b8}
+  h1{font-size:29px;font-weight:600;letter-spacing:-.5px;margin-bottom:10px}
+  h1 .tld{color:#8b7cff}
+  .sub{color:#8e8e99;font-size:14px;line-height:1.65;margin-bottom:28px}
+  .rows{border-top:1px solid rgba(255,255,255,.07);padding-top:20px;display:grid;gap:13px}
+  .row{display:flex;justify-content:space-between;gap:16px;font-size:13px;align-items:baseline}
+  .k{color:#6f6f7a;flex:0 0 auto}
+  .v{color:#cfcfe0;text-align:right;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+  .back{
+    display:inline-block;margin-top:26px;font-size:13px;color:#8b7cff;
+    text-decoration:none;border-bottom:1px solid rgba(139,124,255,.35);padding-bottom:2px;
+  }
+  .back:hover{color:#a89bff;border-color:#a89bff}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge"><span class="dot"></span>已上线</div>
+    <h1>hello<span class="tld">.honala.xyz</span></h1>
+    <p class="sub">这个子域名是 AI 助手通过 Cloudflare MCP 全自动建的 ——<br>加 DNS 记录、配 nginx、写页面，一步没让你动手。</p>
+    <div class="rows">
+      <div class="row"><span class="k">DNS</span><span class="v">CNAME → 隧道（已代理）</span></div>
+      <div class="row"><span class="k">路径</span><span class="v">/var/www/html/hello</span></div>
+      <div class="row"><span class="k">Tunnel ID</span><span class="v">65c95632…3d68</span></div>
+      <div class="row"><span class="k">部署时间</span><span class="v">2026-10-01 23:13</span></div>
+    </div>
+    <a class="back" href="https://honala.xyz/">← 回 honala.xyz</a>
+  </div>
+</body>
+</html>

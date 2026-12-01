@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Honala ERP，面向 Amazon 与 Ozon 的跨境运营工作台。">
+  <title>Honala ERP · 跨境运营工作台</title>
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiM2YjRkZjUiLz48cGF0aCBkPSJNMTkgNDVWMjJtMTMgMjNWMTZtMTMgMjlWMjciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSI0NiIgY3k9IjE3IiByPSIzIiBmaWxsPSIjYmRiMWZmIi8+PC9zdmc+Cg==" type="image/svg+xml">
+  <style>
+:root {
+  color-scheme: light;
+  --bg: #f6f7fb;
+  --surface: #fff;
+  --ink: #191833;
+  --text: #35354c;
+  --muted: #63647a;
+  --faint: #797990;
+  --line: #eaebf3;
+  --violet: #6748ec;
+  --violet-dark: #5637d2;
+  --violet-pale: #efebff;
+  --cyan: #0087a5;
+  --green: #107853;
+  --radius: 17px;
+  --sidebar-width: 222px;
+  font-family: Inter, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); line-height: 1.48; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button { border: 0; color: inherit; }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid #775bff; outline-offset: 3px; }
+[hidden] { display: none !important; }
+svg { display: block; flex: none; }
+a { color: var(--violet-dark); }
+h1, h2, h3, p { margin: 0; }
+::selection { background: #e3dbff; color: #352465; }
+.skip { position: fixed; top: .75rem; left: .75rem; transform: translateY(-200%); z-index: 30; padding: .6rem; background: white; border-radius: 7px; }
+.skip:focus { transform: none; }
+
+.sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar-width); background: #fff; border-right: 1px solid #ebebf3; display: flex; flex-direction: column; z-index: 10; }
+.wordmark { display: flex; align-items: center; gap: 11px; text-align: left; padding: 0; margin: 27px 22px 32px; background: transparent; align-self: flex-start; }
+.brand-mark { display: grid; place-items: center; border-radius: 12px; box-shadow: 0 5px 12px #6949f141; }
+.wordmark strong { display: block; line-height: 1.01; font-size: 25px; letter-spacing: -1.1px; font-weight: 790; }
+.brand-dot { color: #7656f8; }
+.wordmark small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; letter-spacing: .09em; font-weight: 540; }
+.side-content { flex: 1; padding: 0 14px; overflow-y: auto; }
+.nav-label { margin: 0 11px 9px; color: #77778d; font-size: 12px; letter-spacing: .085em; font-weight: 660; }
+.platforms-label { margin-top: 30px; }
+.nav-link { width: 100%; min-height: 43px; display: flex; align-items: center; gap: 11px; padding: 0 12px; margin-bottom: 4px; color: #50516b; text-align: left; border-radius: 9px; background: transparent; font-size: 14px; font-weight: 560; transition: background .18s ease, color .18s ease, transform .18s ease; }
+.nav-link > span:first-child { width: 20px; display: grid; place-items: center; }
+.nav-link:hover { background: #f5f3fb; color: var(--violet-dark); }
+.nav-link:active { transform: scale(.975); }
+.nav-link.on { background: #eeeaff; color: #5739d8; font-weight: 720; }
+.nav-link.on::after { content: ""; margin-left: auto; width: 5px; height: 17px; border-radius: 5px; background: #785af6; }
+.nav-link.platform-nav { gap: 10px; }
+.nav-link.platform-nav > span:first-child { width: 24px; }
+.nav-link.platform-nav .nav-tail { margin-left: auto; color: #9090a5; }
+.nav-link.platform-nav.on .nav-tail { display: none; }
+.side-foot { padding: 14px; }
+.demo-card { display: flex; align-items: center; gap: 9px; border-radius: 12px; background: #f6f4ff; margin: 0 1px 10px; padding: 13px 10px; }
+.demo-orb { background: #eae4ff; color: #684bea; border-radius: 8px; width: 32px; height: 32px; flex: none; display: grid; place-items: center; }
+.demo-card strong, .demo-card small { display: block; white-space: nowrap; }
+.demo-card strong { font-size: 13px; color: #453884; }
+.demo-card small { margin-top: 2px; font-size: 12px; color: #6c648f; }
+.help-link { margin-bottom: 0; }
+.mobile-shade { position: fixed; inset: 0; background: #18143156; z-index: 9; }
+
+.shell { margin-left: var(--sidebar-width); }
+.topbar { height: 66px; position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 29px; border-bottom: 1px solid var(--line); background: #fff; }
+.top-left, .breadcrumb, .top-actions, .profile-button { display: flex; align-items: center; }
+.top-left { gap: 9px; min-width: 0; }
+.breadcrumb { gap: 10px; white-space: nowrap; color: #77788c; font-size: 14px; }
+.breadcrumb strong { color: #3b3856; font-weight: 690; }
+.crumb-home { color: #7d7c95; }
+.crumb-divider { color: #a1a1b4; }
+.top-actions { gap: 12px; }
+.global-search { width: 222px; height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 9px; border-radius: 8px; border: 1px solid #ededf4; background: #f8f8fc; color: #66667d; font-size: 13px; text-align: left; transition: border .2s, background .2s; }
+.global-search:hover { background: #f2efff; border-color: #e3dafa; }
+.global-search kbd { margin-left: auto; color: #686783; background: #fff; display: block; font-family: inherit; padding: 1px 5px; border: 1px solid #eaeaef; border-radius: 5px; font-size: 12px; white-space: nowrap; }
+.top-divider { display: block; width: 1px; height: 24px; background: var(--line); margin: 0 1px 0 2px; }
+.icon-button { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 8px; background: transparent; color: #64647e; transition: background .18s, color .18s, transform .18s; }
+.icon-button:hover { background: #f1effc; color: var(--violet-dark); }
+.icon-button:active { transform: scale(.94); }
+.bell-button { position: relative; }
+.bell-button i { border-radius: 100%; width: 8px; height: 8px; position: absolute; background: #7656fa; top: 7px; right: 7px; border: 1.5px solid white; }
+.profile-button { gap: 9px; border-radius: 8px; font-size: 14px; font-weight: 680; background: transparent; min-height: 40px; padding: 2px 3px 2px 6px; }
+.profile-button:hover { background: #f7f5ff; }
+.avatar { width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center; color: #5b3ee0; background: #ede7ff; font-weight: 800; font-size: 15px; }
+.profile-chevron { color: #8c8ca1; }
+.mobile-toggle { display: none; }
+.menu-popover { position: absolute; top: 59px; right: 25px; z-index: 11; width: 308px; max-width: calc(100vw - 24px); border: 1px solid var(--line); border-radius: 13px; background: #fff; box-shadow: 0 12px 32px #30235c1c; padding: 13px; animation: pop .18s ease both; }
+.menu-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 6px 7px; }
+.menu-title strong { font-size: 16px; }
+.menu-item, .search-result { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; border-radius: 8px; background: transparent; padding: 9px 7px; color: var(--text); }
+.menu-item:hover, .search-result:hover { background: #f4f0ff; }
+.menu-item strong, .search-result strong { font-size: 14px; display: block; }
+.menu-item small, .search-result small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.menu-item > svg:first-child { color: var(--violet); }
+.search-result > svg:last-child { margin-left: auto; color: #85859a; }
+
+#workspace { outline: none; max-width: 1680px; margin: 0 auto; padding: 23px 29px 42px; }
+#workspace > .page-enter { animation: page-in .26s ease-out both; }
+@keyframes page-in { from { opacity: .6; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: translateY(5px) scale(.98); } to { opacity: 1; transform: none; } }
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.page-heading h1 { font-size: clamp(27px, 2.5vw, 34px); line-height: 1.15; font-weight: 760; letter-spacing: -.045em; }
+.page-heading p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.page-actions, .row-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.control { min-height: 39px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: #43425d; background: #fff; border: 1px solid #e7e7f0; padding: 0 12px; border-radius: 8px; font-size: 14px; font-weight: 630; white-space: nowrap; transition: background .18s, box-shadow .18s, border-color .18s, transform .18s; }
+.control:hover { background: #f9f7ff; border-color: #dcd2f8; }
+.control:active { transform: translateY(1px) scale(.985); }
+.control.primary { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 0 3px 7px #6647e82b; }
+.control.primary:hover { background: #5838d9; border-color: #5838d9; }
+.control[disabled] { opacity: .62; cursor: wait; }
+.spinning svg:first-child { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.select-wrap { position: relative; display: inline-flex; align-items: center; }
+.select-wrap select { width: 100%; height: 39px; color: #43425d; border: 1px solid #e7e7f0; background: #fff; border-radius: 8px; padding: 0 31px 0 11px; font-size: 14px; font-weight: 610; appearance: none; cursor: pointer; }
+.select-wrap select:hover { background: #f9f7ff; border-color: #dcd2f8; }
+.select-wrap .select-icon { position: absolute; left: 11px; pointer-events: none; color: #71708b; }
+.select-wrap.with-icon select { padding-left: 35px; }
+.select-wrap .select-caret { position: absolute; right: 9px; pointer-events: none; color: #77768d; }
+
+.hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 17px; min-height: 142px; padding: 18px 23px; color: white; background: radial-gradient(ellipse 64% 160% at 95% -15%, #9a78ff 0%, #7956f5 49%, #6846e8 77%, transparent 100%), linear-gradient(106deg,#5036d6 0%, #6745e9 68%, #8056f3 100%); box-shadow: 0 5px 17px #6045d41d; }
+.hero-content { position: relative; z-index: 2; width: fit-content; }
+.hero-caption { display: flex; align-items: center; gap: 7px; color: #f2ebff; font-size: 13px; font-weight: 630; }
+.hero-caption svg { opacity: .9; }
+.hero h2 { font-size: clamp(21px, 2.2vw, 28px); margin-top: 2px; line-height: 1.26; letter-spacing: -.025em; font-weight: 740; }
+.hero-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 13px; }
+.hero-tab { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 10px; border-radius: 7px; background: #ffffff1c; border: 1px solid #ffffff35; color: #fff; font-size: 13px; font-weight: 650; transition: transform .18s, background .18s, box-shadow .18s; }
+.hero-tab:hover { background: #ffffff37; transform: translateY(-2px); }
+.hero-tab.selected { color: #4d32bc; background: #fff; border-color: #fff; box-shadow: 0 4px 10px #30118124; }
+.hero-tab:focus-visible { outline-color: white; }
+.hero-art { position: absolute; overflow: hidden; inset: 0 1% 0 43%; pointer-events: none; }
+.art-grid { position: absolute; inset: 0; opacity: .28; background-image: linear-gradient(#d8c4ff40 1px, transparent 1px), linear-gradient(90deg,#d8c4ff40 1px,transparent 1px); background-size: 25px 25px; mask-image: radial-gradient(ellipse 51% 83% at 66% 48%,black,transparent); }
+.orbit { position: absolute; width: 490px; height: 128px; right: -29px; top: 19px; border: 1px solid #e0cbff83; border-radius: 50%; transform: rotate(-15deg); box-shadow: inset 0 0 16px #c0abff17; }
+.orbit.second { width: 476px; height: 88px; top: 35px; right: -9px; transform: rotate(18deg); border-color: #e3d3ff58; }
+.orbit.third { width: 430px; height: 114px; top: 13px; right: 16px; transform: rotate(-4deg); border-color: #eadbff38; }
+.orbit-point { position: absolute; z-index: 3; width: 7px; height: 7px; border-radius: 50%; background: #f5e7ff; box-shadow: 0 0 15px 4px #e4ceff90; }
+.p1 { right: 349px; top: 90px; }
+.p2 { right: 47px; top: 38px; width: 5px; height: 5px; }
+.p3 { right: 90px; top: 116px; width: 4px; height: 4px; }
+.art-star { position: absolute; color: #f2eaff; line-height: 1; z-index: 4; }
+.star-a { right: 119px; top: 20px; font-size: 18px; opacity: .9; }
+.star-b { right: 319px; top: 33px; font-size: 13px; opacity: .8; }
+.star-c { right: 264px; top: 113px; font-size: 12px; opacity: .75; }
+.hero-prism { width: 128px; height: 128px; position: absolute; top: 13px; right: 146px; border-radius: 49% 51% 49% 51%; transform: rotate(-22deg) skew(13deg, -5deg) scaleY(.73); background: conic-gradient(from 20deg, #ffecff, #c1a6ff 15%, #603acb 24%, #382193 38%, #9e7aff 55%, #f8deff 72%, #8757ff 86%, #ffedff); box-shadow: 6px 14px 20px #4021937a, inset 0 0 9px #ead8ffde, 0 0 31px #cfadff62; }
+.hero-prism::before { content: ""; position: absolute; inset: 27px; border-radius: 49% 51% 49% 51%; background: radial-gradient(ellipse at 68% 19%,#8f61e6,#5939bd 67%); box-shadow: inset 4px 5px 10px #301c85, inset -4px -3px 8px #ceb2ff; }
+.hero-prism::after { content: ""; position: absolute; inset: 3px; border-radius: inherit; border-top: 1px solid #fff8; border-left: 1px solid #fff9; }
+.hero-orb { position: absolute; top: 48px; right: 93px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 33% 24%,#fff2ff,#d1b3ff 23%,#a679ff 47%,#5b2fc8 82%); box-shadow: 6px 6px 13px #4824977c; }
+.hero-orb.small { top: 94px; right: 292px; width: 17px; height: 17px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin: 13px 0; }
+.kpi { min-width: 0; background: #fff; border: 1px solid #ededf4; border-radius: 13px; padding: 11px 14px 10px; box-shadow: 0 2px 3px #39346104; transition: transform .22s, border .22s, box-shadow .22s; }
+button.kpi { appearance: none; display: block; width: 100%; text-align: left; }
+button.kpi:hover { border-color: #ded3ff; transform: translateY(-2px); box-shadow: 0 7px 18px #31216b12; }
+.kpi-top, .kpi-bottom { display: flex; align-items: center; gap: 8px; }
+.kpi-top { color: #56566e; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.kpi-icon { width: 31px; height: 31px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+.tone-violet { color: #6948e6; background: #eee9ff; }
+.tone-blue { color: #197caa; background: #e6f5ff; }
+.tone-amber { color: #a3611a; background: #fff2dc; }
+.tone-green { color: #148261; background: #e4f7ef; }
+.kpi-value { font-size: clamp(22px, 2.25vw, 32px); line-height: 1.16; margin: 6px 0 4px; font-weight: 745; letter-spacing: -.055em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kpi-bottom { gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.delta { display: inline-flex; align-items: center; gap: 3px; border-radius: 5px; background: #e8f8ef; padding: 1px 5px; color: #137451; font-weight: 710; }
+.delta.neutral { background: #fff3df; color: #975a18; }
+.delta.negative { background: #fff0ed; color: #b44e49; }
+
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(274px, 1fr); gap: 14px; align-items: start; }
+.dashboard-grid > * { min-width: 0; }
+.dashboard-grid.lower { margin-top: 13px; }
+.card { border: 1px solid #ededf4; background: #fff; border-radius: var(--radius); box-shadow: 0 2px 4px #39346104; }
+.card-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; padding: 15px 16px 0; }
+.card-head h2 { font-size: 17px; line-height: 1.3; font-weight: 735; letter-spacing: -.025em; }
+.card-head p { color: var(--muted); margin-top: 3px; font-size: 13px; }
+.trend-card, .channel-card { min-height: 304px; }
+.trend-card .card-head { align-items: center; }
+.chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 13px; margin: 8px 17px 0; }
+.legend-button { display: inline-flex; align-items: center; gap: 6px; background: transparent; font-size: 13px; color: #55556f; padding: 3px 0; }
+.legend-button[aria-pressed=false] { color: #77778b; opacity: .7; }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; background: #6a4dfa; }
+.legend-dot.ozon { background: #05a9c6; }
+.legend-button[aria-pressed=false] .legend-dot { background: #77778b; }
+.chart-canvas { --erp-chart-height: 214px; min-height: 214px; margin: 0 8px 1px 6px; }
+.segment { display: inline-flex; gap: 2px; align-items: center; background: #f3f2f8; border: 1px solid #efeff5; border-radius: 8px; padding: 3px; }
+.segment button { background: transparent; min-height: 27px; border-radius: 5px; font-size: 13px; padding: 0 8px; color: #686781; font-weight: 630; white-space: nowrap; }
+.segment button:hover { color: var(--violet-dark); }
+.segment button.on { background: white; color: #5d3de0; box-shadow: 0 1px 4px #2c225714; }
+.channel-content { padding: 13px 15px 10px; }
+.channel-item { display: block; width: 100%; padding: 10px 10px 9px; border-radius: 10px; border: 1px solid #eeedf5; text-align: left; background: #fbfaff; transition: border-color .18s, background .18s, transform .18s; }
+.channel-item.ozon { background: #f7fbfd; }
+.channel-item + .channel-item { margin-top: 8px; }
+.channel-item:hover { background: #f0ebff; border-color: #dbd0ff; transform: translateY(-1px); }
+.channel-item.ozon:hover { background: #eefaff; border-color: #c8e6f2; }
+.channel-top { display: flex; align-items: center; gap: 8px; }
+.channel-name { font-weight: 730; font-size: 15px; flex: 1; }
+.channel-number { font-weight: 750; font-size: 15px; font-variant-numeric: tabular-nums; letter-spacing: -.015em; }
+.channel-bot { display: flex; align-items: center; gap: 7px; margin-top: 7px; color: #66667c; font-size: 12px; }
+.channel-bot strong { color: #55546c; margin-left: auto; font-variant-numeric: tabular-nums; }
+.progress { display: block; height: 5px; border-radius: 30px; background: #ebe7f9; overflow: hidden; margin-top: 6px; }
+.progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#a184ff,#7653f5); transition: width .4s; }
+.channel-item.ozon .progress { background: #e0eef4; }
+.channel-item.ozon .progress > span { background: linear-gradient(90deg,#60d3ee,#13aaca); }
+.channel-foot { margin: 7px 15px 11px; display: flex; justify-content: space-between; gap: 10px; align-items: center; font-size: 13px; color: #656b7f; border-top: 1px solid #efeff5; padding-top: 8px; }
+.channel-foot > span { display: flex; gap: 6px; align-items: center; }
+.channel-foot i { width: 7px; height: 7px; border-radius: 100%; background: #2eaa79; }
+.text-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 2px; color: #6547db; background: transparent; font-size: 13px; font-weight: 700; white-space: nowrap; border-radius: 5px; }
+.text-button:hover { color: #4323b8; text-decoration: underline; text-underline-offset: 3px; }
+.table-card { overflow: hidden; }
+.table-card .card-head, .inventory-card .card-head { align-items: center; padding-bottom: 9px; }
+.table-shell { overflow-x: auto; scrollbar-color: #dad5ed transparent; }
+.data-table { border-collapse: collapse; text-align: left; width: 100%; font-size: 14px; }
+.data-table th { background: #f8f8fc; color: #60617b; font-weight: 630; font-size: 13px; text-align: left; white-space: nowrap; }
+.data-table td, .data-table th { padding: 10px 9px; border-bottom: 1px solid #f0eff5; }
+.data-table td:first-child, .data-table th:first-child { padding-left: 16px; }
+.data-table td:last-child, .data-table th:last-child { padding-right: 16px; }
+.data-table td { height: 57px; }
+.data-table tbody tr { transition: background .18s ease; }
+.data-table tbody tr:hover { background: #fbf9ff; }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+.data-table .order-id { color: #393451; font-size: 13px; font-weight: 690; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.data-table .order-id:hover { color: var(--violet-dark); text-decoration: underline; }
+.cell-button { padding: 0; background: transparent; text-align: left; }
+.cell-sub { display: block; color: #6b6c83; font-size: 12px; margin-top: 2px; white-space: nowrap; }
+.product-inline { display: flex; align-items: center; gap: 8px; min-width: 108px; }
+.product-inline strong { font-size: 13px; font-weight: 650; white-space: nowrap; }
+.thumb { display: grid; grid-template: 1fr / 1fr; place-items: center; width: 36px; height: 36px; border-radius: 8px; flex: none; overflow: hidden; color: #57536a; }
+.thumb > * { grid-area: 1 / 1; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb.big { width: 55px; height: 55px; border-radius: 11px; }
+.thumb.large { width: 100%; height: auto; aspect-ratio: 2 / 1.15; }
+.thumb.large img { object-fit: contain; mix-blend-mode: multiply; }
+.platform-inline { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.platform-inline span { color: #4a4961; font-size: 13px; font-weight: 600; }
+.money-cell { font-weight: 730; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.status { display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 5px; font-size: 13px; font-weight: 670; line-height: 1.35; white-space: nowrap; }
+.status > i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.status.pending, .status.low { color: #9a571d; background: #fff3dd; }
+.status.shipped { color: #4d47b8; background: #eeebff; }
+.status.complete, .status.ok { color: #16764f; background: #e6f7ed; }
+.status.refund { color: #ad464f; background: #feebed; }
+.status.out { color: #ad464f; background: #feebed; }
+
+.inventory-card .card-head { padding-bottom: 10px; }
+.low-stock { display: flex; width: calc(100% - 30px); text-align: left; color: #613a22; align-items: center; gap: 8px; background: #fff7e9; border: 1px solid #f8e9ca; border-radius: 9px; margin: 0 15px 4px; padding: 8px 9px; }
+.low-stock:hover { background: #fff1d6; }
+.low-stock > svg { color: #b16b16; }
+.low-stock strong { flex: 1; font-size: 13px; }
+.low-stock small { color: #825a37; font-size: 12px; }
+.inventory-list { padding: 0 15px 9px; }
+.stock-item { display: flex; width: 100%; align-items: center; gap: 8px; padding: 8px 0; background: transparent; border-bottom: 1px solid #f1f0f5; text-align: left; border-radius: 3px; }
+.stock-item:hover .stock-info strong { color: var(--violet-dark); }
+.stock-item:last-child { border: 0; }
+.stock-info { flex: 1; min-width: 0; }
+.stock-info strong, .stock-info small { display: block; }
+.stock-info strong { font-size: 13px; }
+.stock-info small { color: var(--muted); font-size: 12px; margin-top: 1px; }
+.stock-count { font-size: 14px; font-weight: 730; white-space: nowrap; }
+.stock-count.warn { color: #ab6019; }
+
+.filter-area { padding: 14px 16px; border-bottom: 1px solid #efeff6; }
+.status-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
+.filter-tab { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 10px; font-size: 14px; border-radius: 7px; color: #55556e; background: transparent; font-weight: 640; }
+.filter-tab:hover { background: #f6f3ff; }
+.filter-tab[aria-pressed=true] { background: #efeaff; color: #5938d5; }
+.tab-count { font-size: 12px; font-weight: 700; border-radius: 6px; padding: 1px 5px; background: #eeedf4; }
+.filter-tab[aria-pressed=true] .tab-count { background: #e3d9ff; }
+.filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.field-search { display: inline-flex; position: relative; align-items: center; min-width: 180px; flex: 1; max-width: 350px; color: #73718a; }
+.field-search svg { position: absolute; left: 10px; pointer-events: none; }
+.field-search input { height: 39px; width: 100%; padding: 0 9px 0 34px; background: #fff; border: 1px solid #e7e6f0; border-radius: 8px; color: #302e48; font-size: 14px; }
+.field-search input::placeholder { color: #77788d; }
+.pagination { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 11px 15px; border-top: 1px solid #efeff5; font-size: 13px; color: var(--muted); }
+.pager { display: flex; align-items: center; gap: 4px; }
+.pager button { min-width: 31px; height: 31px; border-radius: 6px; background: #f7f6fb; display: grid; place-items: center; font-size: 13px; font-weight: 660; color: #4c4b66; padding: 0 5px; }
+.pager button:hover { background: #f0ebff; }
+.pager button[aria-current=page] { color: #5938d5; background: #efeaff; }
+.pager button:disabled { opacity: .47; cursor: default; }
+.empty { padding: 36px 14px; display: grid; justify-items: center; text-align: center; color: var(--muted); font-size: 14px; }
+.empty > svg { color: #8b78d9; margin-bottom: 8px; }
+.empty strong { color: #413a62; display: block; }
+
+.collection { display: grid; gap: 14px; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.product-card { overflow: hidden; }
+.product-picture { max-height: 230px; }
+.product-card .product-details { padding: 13px; }
+.product-details h2 { font-size: 17px; }
+.product-inline .stack-label, .product-details small { color: var(--muted); font-size: 13px; }
+.product-details .stock-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.stock-bar .platform-inline { border-radius: 7px; background: #f5f4fa; padding: 5px 8px; }
+.product-summary { display: flex; justify-content: space-between; align-items: center; gap: 5px; }
+.product-summary strong { font-variant-numeric: tabular-nums; }
+.store-card { padding: 16px; }
+.store-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.store-top h2 { font-size: 17px; }
+.store-top small { color: var(--muted); font-size: 13px; }
+.store-metrics { display: flex; gap: 12px; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); }
+.store-metrics > span { display: grid; gap: 3px; font-size: 13px; color: var(--muted); }
+.store-metrics strong { font-size: 17px; color: var(--ink); }
+
+.overlay { position: fixed; inset: 0; z-index: 13; background: #20163859; animation: shade-in .2s ease; }
+@keyframes shade-in { from { opacity: 0; } to { opacity: 1; } }
+.drawer { position: fixed; z-index: 14; inset: 0 0 0 auto; width: min(442px,100vw); background: #fff; box-shadow: -14px 0 60px #22183b24; display: flex; flex-direction: column; animation: slide-in .24s cubic-bezier(.16,1,.3,1) both; }
+@keyframes slide-in { from { transform: translateX(100%); } to { transform: none; } }
+.drawer-head { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; padding: 18px 19px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { font-size: 22px; letter-spacing: -.03em; }
+.drawer-head p { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.drawer-main { padding: 17px 19px; overflow: auto; flex: 1; display: grid; gap: 15px; align-content: start; }
+.drawer-section { border-radius: 12px; border: 1px solid var(--line); padding: 13px; }
+.drawer-section h3 { font-size: 15px; margin-bottom: 9px; }
+.drawer-section .product-inline { margin: 4px 0; }
+.drawer-section .product-inline h3 { margin-bottom: 1px; }
+.drawer-section .product-inline .status { margin-left: auto; }
+.detail-list { margin: 0; font-size: 14px; }
+.detail-list > div { display: flex; justify-content: space-between; align-items: center; gap: 11px; margin: 8px 0; }
+.detail-list dt { color: var(--muted); flex-shrink: 0; }
+.detail-list dd { display: flex; gap: 4px; align-items: center; margin: 0; font-weight: 680; text-align: right; }
+.drawer-foot { padding: 14px 19px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
+.drawer-foot small { margin-right: auto; color: var(--muted); font-size: 12px; }
+.delivery-status { display: flex; align-items: center; gap: 6px; color: #65627a; font-size: 13px; }
+.delivery-status svg { color: #7456ee; }
+.modal { position: fixed; z-index: 14; width: min(540px,calc(100vw - 24px)); left: 50%; top: min(20vh,145px); transform: translateX(-50%); background: #fff; box-shadow: 0 18px 55px #2a194445; border-radius: 15px; overflow: auto; border: 1px solid #ebe7f5; padding: 15px; max-height: 70vh; animation: modal-in .22s ease; }
+@keyframes modal-in { from { opacity: 0; transform: translate(-50%,10px) scale(.985); } to { opacity: 1; transform: translateX(-50%); } }
+.modal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding: 0 2px; }
+.modal-header h2 { font-size: 19px; letter-spacing: -.025em; }
+.modal .field-search { width: 100%; max-width: none; display: flex; }
+.results-header { color: var(--muted); font-size: 12px; margin: 10px 6px 2px; }
+.guide-list { margin: 0; padding: 4px 18px 8px 22px; color: var(--text); font-size: 14px; }
+.guide-list li { padding: 5px 0; }
+.toast { z-index: 20; position: fixed; right: 19px; bottom: 19px; max-width: calc(100vw - 38px); display: flex; align-items: center; gap: 9px; box-shadow: 0 9px 28px #25203c23; background: #23203b; color: #fff; padding: 7px 8px 7px 11px; border-radius: 10px; font-size: 14px; animation: pop .22s ease; }
+.toast .icon-button { color: #ddd8ef; width: 28px; height: 28px; }
+.toast .icon-button:hover { background: #ffffff20; }
+.toast-icon { color: #c2b4ff; }
+
+@media (min-width: 1450px) { #workspace { padding-left: 33px; padding-right: 33px; } }
+@media (max-width: 1190px) {
+  :root { --sidebar-width: 196px; }
+  .sidebar .wordmark { margin-left: 17px; }
+  .side-content, .side-foot { padding-left: 10px; padding-right: 10px; }
+  #workspace, .topbar { padding-left: 22px; padding-right: 22px; }
+  .dashboard-grid { grid-template-columns: minmax(0,2.12fr) minmax(235px,1fr); }
+  .kpi-value { font-size: 25px; }
+  .order-preview th:nth-child(3), .order-preview td:nth-child(3) { display: none; }
+  .order-preview .order-meta { display: block !important; }
+}
+@media (max-width: 980px) {
+  :root { --sidebar-width: 177px; }
+  #workspace, .topbar { padding-left: 16px; padding-right: 16px; }
+  .dashboard-grid { grid-template-columns: minmax(0,1fr); }
+  .channel-card { min-height: 0; }
+  .channel-content { display: flex; gap: 8px; }
+  .channel-item { width: auto; flex: 1; min-width: 0; }
+  .channel-item + .channel-item { margin: 0; }
+  .channel-foot { margin-top: 0; }
+  .inventory-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px 10px; }
+  .inventory-list .stock-item { border: 0; }
+  .hero-art { transform: scale(.9); transform-origin: right center; }
+}
+@media (max-width: 760px) {
+  :root { --sidebar-width: 220px; }
+  .sidebar { transform: translateX(-101%); transition: transform .23s ease; }
+  .sidebar.open { transform: none; }
+  .shell { margin-left: 0; }
+  .topbar { height: 57px; }
+  .mobile-toggle { display: grid; }
+  .top-actions { gap: 5px; }
+  .global-search { width: 37px; justify-content: center; padding: 0; }
+  .global-search span:nth-child(2), .global-search kbd, .account-label, .profile-chevron, .top-divider { display: none; }
+  .profile-button { padding: 0 0 0 3px; }
+  #workspace { padding-top: 18px; }
+  .hero-art { inset-inline: 30% 0; transform: scale(.83); opacity: .78; }
+  .collection { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 479px) {
+  .topbar { padding-inline: 10px; }
+  .top-left { gap: 4px; }
+  .breadcrumb, .top-actions { gap: 4px; font-size: 13px; }
+  .crumb-home, .breadcrumb > span:nth-child(2), .crumb-divider { display: none; }
+  #workspace { padding-inline: 11px; }
+  .page-heading { align-items: flex-start; flex-direction: column; gap: 10px; margin-bottom: 13px; }
+  .page-actions .control, .page-actions .select-wrap select { min-height: 34px; height: 34px; font-size: 13px; }
+  .hero { padding: 15px 12px; min-height: 130px; }
+  .hero h2 { font-size: 22px; }
+  .hero-art { right: -80px; opacity: .66; }
+  .hero-tab { padding-inline: 8px; font-size: 12px; min-height: 32px; }
+  .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 10px 0; }
+  .kpi { padding: 9px; }
+  .kpi-value { font-size: 24px; }
+  .kpi-top { gap: 5px; font-size: 13px; }
+  .kpi-icon { width: 27px; height: 27px; }
+  .kpi-bottom { font-size: 11px; }
+  .dashboard-grid { gap: 10px; }
+  .dashboard-grid.lower { margin-top: 10px; }
+  .card-head { padding-inline: 11px; }
+  .card-head p { font-size: 12px; }
+  .card-head h2 { font-size: 16px; }
+  .segment button { font-size: 12px; padding: 0 5px; }
+  .channel-content { padding-inline: 10px; }
+  .channel-item { padding-inline: 7px; }
+  .channel-name, .channel-number { font-size: 13px; }
+  .channel-top { gap: 5px; }
+  .order-preview td:nth-child(5), .order-preview th:nth-child(5) { display: none; }
+  .order-preview td:first-child, .order-preview th:first-child { padding-left: 10px; }
+  .order-preview td:last-child, .order-preview th:last-child { padding-right: 9px; }
+  .order-preview td, .order-preview th { padding-inline: 4px; }
+  .order-preview .product-inline { min-width: 0; }
+  .order-preview .product-inline > span:last-child { display: none; }
+  .inventory-list { grid-template-columns: 1fr; }
+  .collection { gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.copy-button { width: 28px; height: 28px; }
+.row-detail { width: 27px; height: 32px; }
+.channel-item[aria-pressed=true] { border-color: #d6c9ff; box-shadow: inset 0 0 0 1px #eae2fc; }
+.channel-item.ozon[aria-pressed=true] { border-color: #a8deec; box-shadow: inset 0 0 0 1px #dff5fb; }
+</style>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳至工作区</a>
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <button class="wordmark" data-view="overview" aria-label="Honala ERP 首页">
+      <span class="brand-mark" id="brandMark"></span>
+      <span><strong>Honala<span class="brand-dot">.</span></strong><small>跨境电商 ERP</small></span>
+    </button>
+    <div class="side-content">
+      <div class="nav-label">工作台</div>
+      <nav id="navPrimary"></nav>
+      <div class="nav-label platforms-label">销售渠道</div>
+      <nav id="navPlatforms" aria-label="销售渠道"></nav>
+    </div>
+    <div class="side-foot">
+      <div class="demo-card">
+        <span class="demo-orb" data-icon="layers"></span>
+        <span><strong>演示工作区</strong><small>当前使用模拟数据</small></span>
+      </div>
+      <button class="nav-link help-link" id="helpButton"><span data-icon="help"></span><span>使用指南</span></button>
+    </div>
+  </aside>
+  <button class="mobile-shade" id="mobileShade" aria-label="关闭导航" hidden></button>
+  <div class="shell">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-button mobile-toggle" id="mobileToggle" aria-label="打开导航" aria-expanded="false" data-icon="menu"></button>
+        <div class="breadcrumb"><span class="crumb-home" data-icon="layout"></span><span>工作台</span><span class="crumb-divider" data-icon="chevronRight"></span><strong id="breadcrumb">运营总览</strong></div>
+      </div>
+      <div class="top-actions">
+        <button class="global-search" id="searchButton"><span data-icon="search"></span><span>搜索订单、商品</span><kbd id="searchShortcut">Ctrl K</kbd></button>
+        <span class="top-divider"></span>
+        <button class="icon-button bell-button" id="notificationButton" aria-label="查看通知" aria-expanded="false"><span data-icon="bell"></span><i id="notifyDot"></i></button>
+        <button class="profile-button" id="profileButton" aria-expanded="false" aria-label="工作区菜单"><span class="avatar">H</span><span class="account-label">Honala</span><span class="profile-chevron" data-icon="chevronDown"></span></button>
+      </div>
+      <div class="menu-popover" id="topPopover" hidden></div>
+    </header>
+    <main id="workspace" tabindex="-1"></main>
+  </div>
+  <div class="overlay" id="overlay" hidden></div>
+  <section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></section>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" aria-label="搜索与设置" hidden></section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><span class="toast-icon" data-icon="check"></span><span id="toastMessage"></span><button class="icon-button" id="toastClose" aria-label="关闭提示" data-icon="x"></button></div>
+
+<script>
+const iconShapes = {
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/>',
+  package: '<path d="M12 22 3.7 17.4a1.4 1.4 0 0 1-.7-1.2V7.8c0-.5.3-1 .7-1.2l7.6-4.2a1.5 1.5 0 0 1 1.4 0l7.6 4.2c.4.2.7.7.7 1.2v8.4c0 .5-.3 1-.7 1.2L12 22Zm0 0V12M3.2 7.3 12 12l8.8-4.7M7.5 4.5l9 4.8v3"/>',
+  clipboard: '<rect x="8" y="3" width="8" height="4" rx="1.1"/><path d="M8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8m-8 4h6"/>',
+  boxes: '<path d="m12 2 4.5 2.5V10L12 12l-4.5-2V4.5L12 2Zm0 10 4.5-2 4.5 2.5V18l-4.5 2.5L12 18v-6Zm0 0-4.5-2L3 12.5V18l4.5 2.5L12 18m-4.5 2.5V15m9 5.5V15M3 12.5 7.5 15l4.5-2.5 4.5 2.5 4.5-2.5m-9-.5V7m-4.5-2.5L12 7l4.5-2.5"/>',
+  chart: '<path d="M3 3v16a2 2 0 0 0 2 2h16M8 16v-4m5 4V8m5 8V5"/>',
+  store: '<path d="M4 10v10a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 20V10M9 21.5v-6h6v6M3 7l2-4.5h14L21 7v1a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0A2.25 2.25 0 0 1 3 8V7Zm0 0h18M9 2.5 8 7m7-4.5L16 7"/>',
+  search: '<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',
+  bell: '<path d="M17.5 8.7a5.5 5.5 0 0 0-11 0c0 6.1-2.3 6.1-2.3 8.2h15.6c0-2.1-2.3-2.1-2.3-8.2ZM10 20a2.2 2.2 0 0 0 4 0"/>',
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  chevronRight: '<path d="m9 6 6 6-6 6"/>',
+  chevronLeft: '<path d="m15 6-6 6 6 6"/>',
+  rotate: '<path d="M20 9A8.2 8.2 0 0 0 6.5 5.2L4 7.7m0 0V3.5m0 4.2h4.2M4 15a8.2 8.2 0 0 0 13.5 3.8l2.5-2.5m0 0v4.2m0-4.2h-4.2"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18m-13 4h.01m4 0h.01m4 0h.01m-8 3.5h.01m4 0h.01"/>',
+  wallet: '<path d="M20.5 8V6A2 2 0 0 0 18 4.1L4.2 7.5A1.6 1.6 0 0 0 3 9v9a2 2 0 0 0 2 2h13.5a2 2 0 0 0 2-2v-2.5M3.3 8h15.2a2 2 0 0 1 2 2v1.5m1 0h-6a2 2 0 0 0 0 4h6v-4Zm-5.8 2h.01"/>',
+  cart: '<path d="M3 4h2.7L8 15h10l2.2-8H6.5"/><circle cx="9" cy="19.5" r="1.1"/><circle cx="17" cy="19.5" r="1.1"/>',
+  clock: '<circle cx="12" cy="12" r="8.75"/><path d="M12 7.5V12l3 1.7"/>',
+  trend: '<path d="m3 16 6-6 4 4 7-7m-5 0h5v5"/>',
+  trendDown: '<path d="m3 8 6 6 4-4 7 7m-5 0h5v-5"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',
+  filter: '<path d="M4 6h16M7 12h10m-7 6h4"/>',
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/>',
+  more: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+  check: '<path d="m5 12 4.5 4.5L19 7"/>',
+  x: '<path d="m6 6 12 12M18 6 6 18"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path d="M3 12h18"/>',
+  arrowUpRight: '<path d="M7 17 17 7M8 7h9v9"/>',
+  external: '<path d="M13 4h7v7m0-7-9 9m7 0v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .7c0 1.8-2.5 2.1-2.5 3.7m0 3.1h.01"/>',
+  layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+  truck: '<path d="M3 5h11v12H9m5 0h2m4 0h1v-4l-3-4h-4m-9 8H3V5"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/>',
+  checkCircle: '<circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>',
+  alert: '<path d="m10.7 4.1-8 14A1.3 1.3 0 0 0 3.8 20h16.4a1.3 1.3 0 0 0 1.1-1.9l-8-14a1.5 1.5 0 0 0-2.6 0ZM12 9v4m0 3.6h.01"/>',
+  settings: '<path d="M10 3h4l.7 2.3 1.7.9 2.4-.5 2 3.4-1.6 1.8V13l1.6 1.8-2 3.4-2.4-.5-1.7.9L14 21h-4l-.7-2.4-1.7-.9-2.4.5-2-3.4L4.8 13v-2.1L3.2 9.1l2-3.4 2.4.5 1.7-.9L10 3Z"/><circle cx="12" cy="12" r="3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m13.4 0-1.4-1.4M6.7 6.7 5.3 5.3"/>',
+  keyboard: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6.5 9h.01m3.7 0h.01m3.6 0h.01m3.7 0h.01m-11 3h.01m3.7 0h.01m3.6 0h.01m3.7 0h.01M8 15.5h8"/>',
+  headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.4" y="13" width="4.4" height="7" rx="1.6"/><rect x="16.2" y="13" width="4.4" height="7" rx="1.6"/>',
+  coffee: '<path d="M4 8h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm12 1h1.5a2.5 2.5 0 0 1 0 5H16M3 21h16M8 3v2m4-2v2"/>',
+  lightbulb: '<path d="M9 19h6m-5 2h4M12 3a6 6 0 0 0-4.2 10.3c.8.8 1.2 1.6 1.2 3h6c0-1.4.4-2.2 1.2-3A6 6 0 0 0 12 3Z"/>',
+  battery: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 10v4m-15-2h8"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12a14.8 14.8 0 0 0 18 0m-9 1v3"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  ellipsis: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+  inbox: '<path d="M3 13.5 6.3 5h11.4l3.3 8.5v4.7a1.8 1.8 0 0 1-1.8 1.8H4.8A1.8 1.8 0 0 1 3 18.2v-4.7Zm0 0h5l1.7 2.5h4.6l1.7-2.5h5"/>',
+};
+
+function icon(name, size = 20) {
+  const shape = Object.hasOwn(iconShapes, name) ? iconShapes[name] : iconShapes.help;
+  return `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${shape}</svg>`;
+}
+
+function platformIcon(platform, size = 25) {
+  const svg = `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 28 28" fill="none">`;
+  if (platform === 'amazon') {
+    return `${svg}<rect width="28" height="28" rx="7" fill="#252B39"/><path fill="#fff" fill-rule="evenodd" d="M9.8 9.9c.5-1.8 2-2.8 4.3-2.8 2.9 0 4.4 1.3 4.4 3.7v4.8c0 .7.2 1.2.5 1.8l-2.6 1a5 5 0 0 1-.7-1.2 4.3 4.3 0 0 1-3.3 1.3c-2 0-3.3-1.2-3.3-3.1 0-2.4 2.1-3.4 6.2-3.6v-.6c0-1-.5-1.4-1.4-1.4-.8 0-1.3.4-1.6 1l-2.5-.9Zm5.5 3.8c-2 .1-3 .6-3 1.5 0 .6.4 1 1.1 1 .7 0 1.4-.4 1.9-.9v-1.6Z"/><path d="M8.2 20.4c3.7 2.1 7.9 2.1 11.5-.2m-.3 1.7.8-2.2-2.3-.1" stroke="#FFAD43" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  }
+  if (platform === 'ozon') {
+    return `${svg}<rect width="28" height="28" rx="7" fill="#1264F5"/><path d="M1.4 22.8 22.8 1.4A6.9 6.9 0 0 1 28 8v2.4L10.4 28H8a6.9 6.9 0 0 1-6.6-5.2Z" fill="#248BFF" fill-opacity=".58"/><circle cx="14" cy="14" r="6.3" stroke="white" stroke-width="2.7"/><circle cx="21.6" cy="6.4" r="1.15" fill="#6FEFFF"/></svg>`;
+  }
+  return `${svg}<rect width="28" height="28" rx="7" fill="#EEE9FF"/><g stroke="#7053E7" stroke-width="1.45" stroke-linecap="round"><circle cx="14" cy="14" r="7"/><ellipse cx="14" cy="14" rx="3" ry="7"/><path d="M7 14h14"/></g></svg>`;
+}
+
+let brandLogoIndex = 0;
+
+function brandLogo(size = 39) {
+  const gradientId = `honala-logo-${++brandLogoIndex}`;
+  return `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="${gradientId}" x1="4" y1="1" x2="36" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#9B7AFF"/><stop offset="1" stop-color="#6443E9"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#${gradientId})"/><path d="M1.2 12.2A11 11 0 0 1 12.2 1.2h15.6a11 11 0 0 1 11 11v15.6a11 11 0 0 1-11 11H12.2a11 11 0 0 1-11-11V12.2Z" stroke="white" stroke-opacity=".19"/><path d="M10.5 25.5v-4m7 4v-9m7 9v-5.6" stroke="white" stroke-width="3.5" stroke-linecap="round"/><circle cx="29.5" cy="12.5" r="2.3" fill="#D0C3FF"/></svg>`;
+}
+</script>
+<script>
+const ERP_DATA = {
+  products: [
+    { id: 1, name: "无线降噪耳机", sku: "AUD-HN01", color: "#edf0ec", image: "data:image/webp;base64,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", amazonStock: 126, ozonStock: 88, price: 529 },
+    { id: 2, name: "便携咖啡杯", sku: "HOME-CF02", color: "#eee9df", image: "data:image/webp;base64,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", amazonStock: 184, ozonStock: 96, price: 179 },
+    { id: 3, name: "机械键盘", sku: "TECH-KB03", color: "#eae8f2", image: "data:image/webp;base64,UklGRv4dAABXRUJQVlA4IPIdAADwigCdASpAAUABPj0ejUQiIaGTO2SYIAPEs7d+PfdgyFFMc3pAkMH9N75LzRedf6WP8jvr29Df4TJj5i3LX9z4c+UT5h+4+gq+O/L/yxj45XPkX7x6Bf5H/Nv9XwSYBfy/+yf9L/H+tF9f52fyfqBed/f6UB/1N6tv97/9v9d+WHuq/Rv9t/7vcM/m391/8HrydUb+3xHe8B0Ct01+eHirKuQmcsdr2HGjiDO6MwuScvoZJFLs1r/y+h7esSMb9TiEXY7+1Z5teS8vO/NeYlk17WCjoGVJHN+HYrL9iDZdVJt0/LVlfXkR1rqJVr3niNZzG3DijFj6SQsbgeWp6+9xdmRUXzLCnsOffW8Zl3ZBGjFnf29xkhBqCKBpB25Wh3vBYH/FDe3hMZOtFsFXf1x+bLMP68asMhtOAnegJS+r5s/royr4HFUBPPHS35bYTWM1D5cYyINQE+oijzlfrUlaYr/eLUfmnoj4N0bD2oFIypwhNnbeJGGqR8CZHkd+DGI1v8LfPYnpZN6l8jN+oTZqr3y7BLuit+nEk/zybLtU//ET8/gj6LwIU6UFRfRUOH6iLvE2nUwJmMVlwn7t6bU0GjZZT2QSCb/46scnJ/VwPy43Eilm4nkA/NJtxGPrUMWnYwXBD59hMxYBwoOop2ppoQqkN/LBaiK0Vj0z1Ncz/p/87cZfD9TqT+U9unmWEni5GFgJiCD8LIluQ3oYeRpd7SuLM7kvn8hAf8gF16RqT1Vjw5RItrL1YLs+rwqAA0CvKto8iWkLrm18e+wB6J/MmHXDyM7rx5bv0D/z5cpM90ZCBcHbjBJjq/0/D//vN364D+LZCPygbpwbXFvZ1vH8cK+S0d8qRMN9UH7HcFyITPQrI9RGT/x6tH/W/WJDn9+QtnQGsqfS9u7B95xjtfAQV8Dc77rBQscX3fhX+pBeUMTf/mX+Pc69//+j92///SyMT0KxP//mXj/6elLj/PI8Xt2ImlDrUK42Q5M9+XzHe+xjSxd/o8M+nQSpefss0+qP+Du0S/gw7IqLKiOkaoeqNQe3f9S+w2Diyehv+jC7+EdJPf/81twI//MZWcmfSF++tf6/9p4fT8cnqse2CPY2UB0NuR5GrJElu8XkQaGVjZfAHUwS1xp15qNs2aI/8fh/11Pj+6SCr32LqkWjygUbF+Y5W5Gc12T+ep6P/mn+d/68glH2NYHVJ9rBkH+T9UYH4ad+gMKZLIH0FSQ0mLWkDyxbe7vyy5xcp7nwe6hQgQJLkvU+DdKuiPb//ISaDff/VeSsdrXCFdr/qaP//5YuxCpgC577DYklFmYlc6q9P0zXDcartiq5RiRIKzvyScruCU658H92Vv/PYws/8+5NWfrSfd1Z63DpdkHlyhu104MflnHH7Ec4IfTZCXtOQ7S+6EdQ9/Z7DsJknxQtQEe2IN5abTS1TKgkNn/R7PpprQpdy6p51vfZxwkdINw9gPYEDhXkiP3OPPR2lfpX9+FgAP78liT/sH52elD0ycT5wSboVbiffJEDtc9dx18qw42E8NRa5iUlafZwhHWm1PFMjCgFWdkwv7k14+CY9p7MkU4GawllVu6rh5V4sUi3NpYDs+y4+xvIzZiF/IvMJpvglDgfwX2bA88B8E2WiHfSNz7Y9Yl4FsLHJhENAJz+q7McxcClmpfJgHbqDp97+ClR3tcUf6oY956TYVhOmYfj+LSzVT3PHrEcLcgpoJ62owaF9JOkuUMJ+4PLYenNfgaKTpE20l8glVKMmMiQOH/Qgc8XAWEtFii40XvXVDP0+RDu7uDwsvq5mdpzXLrNeGlB9q36X/KseYfUbJVd+t7ACoIFAAqEL5LdnsZzrzu00Gkbno5+MA+24l4GqsOgx82FE3oLgJ/eOuXFH2i4Ayv8FhUPuFCZOhqEV8zcg1RpNgfsJQaD5gCjuv/q37cflcVNGCTh0aG1Wse2QfYU351PTtxnnJsequf1gR9u1eJ3GOdCkXCMjRtArL6FpRaxYIRwcJpggkVkmnoQGPs3EWYylVZSdQ8tVQgxVJ/iex6PnfqkOoKgBl/lFMgfhlXK7z3l22EGMtj4P0t8U/N3h4S/RPr2EF1Zw+UIzmvSJdYyVb3kkoXewSzsW3rhd0Uxm1JKpKdtsAqEhZ2dsMLZraSo7YGFKOVHD96VdOvsaavSx6FxQhw2uMU9clIzHMR2dB3+OCeoH/A3RQkEeBYcJKxQT4VeML4taqGc4qE6aaVSaib8Q26hQOqCC4hviHoypQglvj31egsXx0fQBd7PfIgjAf9Ke8pfJ0yF/CJ8KgfKGcGcSUQE1UhciMBOYHs1k3nTlOagUL+8Lf1bgUnB3Bcq7R52sPLlGDcW3tzB8nDC9WaKhIFFUa7SBb4dS+JZUyrfD7sL4rqdCmmToWu7g40olrGc23dh5xy27y/kIUcKjzs2E8ZPqDE+OOUCWflwk3uTHctT5ex4gx9Dveazd/KRRdKU/3nZC0+rFKBhUUMjY5heMXko/Ipc36aQ5q8r2FhYu2+nL9/yzwhx6hAupEviQiVJ77mUKwgwi7VSqBjkrxc6sRynWCXZqBVhmqrekcoo8idZonQAXz4VGE9qEDsi4um20wtCjKY/NXbxyqId84jDGWoFK1bDr2est8OWHhWa/nWfN0amMLkejEZ/HlF2DHrgMmoBiyxteue5A3Me1KV9M1QVNo8oLIwzJ1DtEsfYC09fmZwq9h+Oi+dCbz9+Yjacd9A+GhndReGY8+90Edttj7eL9vzKr6pe1w0rwtFyJac3YJ6GVaUk6G906sFVp5m3jlGktj/zTntdVxNphBgqP67wbfJ6xwy2weKDQVk1ObNQAZP+BRLXHCHHxmNnTfS8Cw9/z8fVehRjycUaFFdS+MU+Mjj0xn9ZLNj6GQtG8pql0y+rch0ICp9rzvPFaf98UCfLO9Xx1gTKPseMoXYNVzu3Buoh7U1IXEcSHdix3WCggv6U/kV9+yCYlqtibH2dPXg7X0ffR7sYRJeF+7DGNIf+iYBy1ozSvvaai0myu7/R/Dt4SjJCwPVT064ctdvq9ZJaiCLKjWPY/vltCA84xxGLw1yCQnFS5BPp6giGbRKcbGlKIPI1D5ow8JZ1F3nzxUugNnoPbEMfKqa8WnymV8QvCmjW2DVnyo1doSCooJ2CUPQKDFf9Rw4zgDy8QW7MEKkZj4n8p8ylqezUIALCZjTrNYoQS++fPQMNmwOyGiLmR4WvMtLK+c8qQwF+vUhW+s2u5kGP7CLwQo5E6sTXMDvMm3ir2INHK6X9H8VsRV2ErNC6r/GjMDNdzDI8XE346yjODZsPzTHeCpl13CmgvBk9o/SDCWvxlF/bJGC1349SobOd0E66Yrp6aJUfi5Uz2/QyBdyQua3SDJG37h5/vx+Q5oKQYQ2u6XZEECiFUD6sOPUYm4TEg1Hnia54guqcgPb5ScSpBg6fHxomDDGYytumOMwvSoiTSCd3dLeUmCvhR6gzp32uwZFRISNoqhbOs4BmZ6hlmJlLwRsrZ+t6oCHZrmQf7NLdXZms2Khtk/VxieCKs/DsdPfiUmJn3a1Jswt66Mhp7BCAYBer5gWmaHZYGoSU7OQCyY+3ZQra3Yx3AHRRI/lhajUriQSpzRN8vUZjQZ91DWk8yrONQZVM1uI2aHuY5D4tKgnSrnZYi5AL77iLA6eBHqveNa/JKd85C5CDFLLvGyZlfTGduxIsDk+i6nY2LuFMKcyeIY89FJfALojtrAsDUfhgRc4di//xnmhsOOF6tBDlujSka1v7gezuXZFTLY2iBSPEpZvHVr7AmuxpxH/S5jq8tS+KzmjboA2zdxjM93USnxbGQEOiG/hHVqayr6VqCVM4Se3EMV0rEZmdN8B9rX1dew3OCxr++9atyCsQeQlA045I6nhhq59ZOYBY3QF8M5svHqA0oVmVPs0Ht2F1pQg/vvK9dGJT3XAjoQkJlt3BvLlmmTcYEEWs8eNIjojEZovq/06kfIjN+uF3jpCHefAZWziay653D1AUNC/dey8AA3s1ax2BqJkGlia32aJagmabseId+OpfL0n3oM+D0OsdYwhHYFhWNIniTpN1u0xKiDCSLLACdd9bfUA1h9zmhV5/7Hesy/RnjhwUeEkuLxFK40MXh7rJHmvRtRoOWCp99DQU+lH2zkW9fzH+OcR4XVoX8se8yHqkRdsRpaekYs9KoqCj6KY+8A3P4nfLHNZwSwcoyDd1BlN7N3/lK7+dRoKWzPEI6dCEED3qGULv8bvC7uqIcZfNJGq0D0GzcczfD3hCWDNFdEFehaA2W0pSZo7j12YhG/YjW/mGnONC4++Vge6KDGC80PAiDX8vSo5gMyP4c4VBnvnUtCPEbOTjKhs9sJGciONf26Q6eniddQDn9AM2bT3F55MNW9wJOKGt0NmrL/I5pKsd60AkyhtFCO8AjyXr7EhgcDWNv0Q4ragpKPUw0lWLH+yBp3LbjG59xGXl19kQ+h3bwfepGLp7WxsyKwDlN2FKFTZnafaOz6hW+2Ub7NW2dw5fCha6CeySMGvT/R0kM1/iysp8WYe8w9FAs7O8Wq347aJf9e7Ywl+R+0p9XtMgrV4SpmQyhq3GhEhU3HIoCaAn0zGEZ5Y+l403aZ/o64cxQVVOXZTv3PKycPcRnFtpKb5WX9qV78Hsz+Qpzlj9IBIpacQ21s04uWV1kYJiGJmSq6fsGJCkefYSBCCmpq+fI0WoVV4jcmmnfbEhDg6wg/ChAgREQwkoDMqeFqHU8OltuZVsPX5hx1Jf9/LZcWjlw38mu0Ao0wKpL5KTdqjiCl8UDftw3fgyHxPw5Q0sn9OplRoRgd4yLySxjHH5Lo6ZSxKuCIRbVFWnLLo+rijwXkK+oDdVphua5Da1PVKdPzodP53nPwpXL3hbZ8feMyM9vbO5iCY7MbqnilqRMDgsDBy+3RXr3qzVD94zOJV6xxP82fiy/zAJvXW/u2PRPWFPRAhsKHFEs+g5UOlS6wa1Uxr3/BmlxwOeeXvUV1muj4N/NiX9baNWhYaDpgqlXHIGe7AFM81TJ7VPNyHLJIfmThwz7cGh5QjY9hghNzN28+63VwEvhG1uSYUsg7KASVdIfSeM9FZrHsY2Z4WJ1LUuE+03KlZMp5BZE3NeG0v8ZxpYsXDiZMevV0b3GTD0Sdv7vCcYn4f3KjNQz43NxW6qbgfKnaOIr7k95BCtOw6zYLFXAH5vo5YUlKbpH4uNF5uTcvck2HmEUlCKUX2p+1hIp4GzdzeIw0oQrIiCaqoep4J1nsQahP2qFkfjRlsatBTn3hBh4bxeQhubxbThyBpoUgOCemtPUYJcB1/NnAreIrj0dXrBrBOcwU3XI4I2il9ng8tOLC1SOQXaBpo2fbSFxJOSkKDlY13sgYAjfUUDQ26Uh1bLA5VP9LQd0A5LqdBcN3c8XQvxki7Wmz8G0YMFutghWfy7vlAb++wtswFonPyv9QQPYLSD308ADj9HPGIfVrWSe5sRAWsNa9QDac7y3bq2usV/Bq/ECGwPFPe+yP0Twh0PGVxpb1mJQG8AoUlqX/kHQxJtOy/X+MI/IUjfGbLAQGdyvVC0d0izEHXIErVRkpKhZMR8isvahl1qt08KBvg2D3ynEfYlFMFl6+LT45VW3w5uuClmjOlwuw4E47GGjx7FPiyig+0pMTF9Kk3HWkilc7yhvWNDIOvCFe84SW6VIOoxR51qPllfHPhsnEbPYvlfEKdMxx+p9+GzQ36pgsnujYRT4lo/3bNOwfA93FpvQB3JxG7E2oRHDngo76agj3tU3lpGGlSWt2LWxtDN71kRi3L9f6JynNNFbW9iJ14GH7V5UZgDrb+866JQJB6J71LCV4BwTvnZnApgcyWjH/EccZfOnATQW72ym2Uy45kCxffmwhyO2jvlmRpKHneWM7+F5FTDak/2Odv1MywwnNcDqt2t3NkaJsfbQI242SeJqabCayryR0yjQgSk5EYITxOsx4p2yV0vBx6A+Oo/lmE3L/o7cHXbsx3FahJr8O77jt+0MubOJapIcxkDAYE6nkOnuWpUIXJMzxarKAW08g/LDM8NC1AebHlstwC4v7O6xxGeCNzdZbTtanmqcUI4fDcuqIT38RliIkgPAU0StEw6ij88sg96fxn4LMF+METbO4UA0rk79Bnk8kMNKYn/66pPcLNbwf4/5SxgpznuS9Ol++hgZYoxM4J+PzX6GkIRZIbw7aBluen8p3bxrMDO+ATNDzy4ma/32mlCmFw6ZqqQRcOBMgYnNN7quKZnrKReF+r85yFBzH9Q9MGAoycD9AqTzr7WmKYnYxLIBZ5+clfaKChFx7jkPFRP0k11/kldmtKzw4ZOULrA4XxGmJYTlZrxpVV7Hrh1BI3kaFf6bZOP8vk4BbW+vBGDafxrwX+x1qij58nOEeIqkBtZQ7rywSPwjH2zbaswPMi5g5lKu0uAMQ+4IIXYUPf2p+nm6krgJ+GkHtBc3JBuvMZacGxl1zW1nf1ZxkiYpbP7LOxEtty9zsBC/WgWvrfWQAgfMuMGx+EzOTZI55SG34LF4bknL8WX/s8eaA5RtdK//6W3dlqz2VCKT/lnZVba+0ilC3Z8NHqfQJaRgNTv3o9CjMwDyKEr9Aa2aqtF79jwQF1EEJVbfau9Qic13PPl6bzC62Yjpn1RX1WncNg2ifmjbYNIwWfs3qSSBXTS5VbbsJF/bm21oNx3YCHXgQ391MkREJ8wE5XKRx0IsAL45K+ZmCdeyI9xQ/Z6xzBgogK+p+tOLNKlfJSHNsr2Axqv5XU1CYSr+ieD9LT34a+errRLpnc0P0917S343QU8Ho5OvMtpbCQKuogxNxRsy44Df63LujTjeGpmzV1EpYP5Qb1YEakibbqlvsGJ2tkY+D6LBTV9WFJx9jtZ7eScl3D713MBu1TW3VuCzNi+HSdXbkgn8aWeDwpWaBY3QlHu0ggMN/UZ5FVZjwxftQk3stTUM5BxW94rXH5MWlgccM6W3BEmVRsZqTqTPeRRd36MhdwaOUwDWUE3ldfN8Z6iQyHwf4WFvvt/CCknp6yH7yqnhX8sqs06Vm9nfv99JvdcbiEXp3PaaRAfUjz0K9kIyPWHUhga8gtzaiBAtJcN4KGwVsN5KD0VSV0q3eft9dF/N2xQHQ7bHHHIahuFecyVC/SgOElln2orJFmAxP9cfuRWfIoqzJ3UusgJQ/MSn/x/qpOESVDZFg95qAToaT2HUyEBKtOy4HHmFwf4O2bHuyLBAOR3yL/8iEf7+5UHKUv08wIB25wsQxPernovgPbm3EJN9Q7h9fz8Ez27DARhXLtxVys36OFmlDgFcDCngdjwvQB96xYHqyimgeUu6kRBQHTMF/qZkV9pgbjQiloDQ96133lsc2/iiyPGOa95Kz+r1qQU+KNdv5ECqdR0gBbr3EBjLNuezE6Igz7wYEzGESo36tTS4QNV4/XEaoI9NZM6nAOiJZiTSJ0v51fmxpryvi7tv9KYVWIk1TkL6e11hhBnyPGYqdJL2coQIlMlqX6XkKMHDgIpTGHnEjD+4vHx9Scr/SyMNPf/avf7sHLe4olGuaOyhM9F4r40DNd20Rfk/T0g/Hj8ffhkGczGtNyk/HSzOasf7JsLEO1KoWmjGNXheI2u6x3bmbaatm7dAhFB7WF/+d3vbv9aaHdDHhfnPwbDkXlt3y1CoP4w32cmCBpoVmd0FBV1/ifGNzy0PnxwnPDY0cTGMppgkZFqCWJaCwOWtvLYsEnRJuV9FZvlCI8ze+o8vGlpFUWaQrwMc98PVArfYHAKSdYPgcQ92uLTWaquUkIMUMgkWuWlrI4TBQhl5cWGZOcSx+89tM0B9NiHE9OME4+w9cdgkUEI4luxlvuRTLKbkdH76QfgfhB/GuCmRA0a3mQvKHaLXT1T6dDd+u95gL4fik488JCqHKYJpWoTyKUG1Erzhc148MX0WhNadBNUbzH5t2wmmYaAtCkuYbnBubxYp0dvXZIPbZYoRWILu741f1NmPvbvg1BgID/+hMTaSz+RWC7yCjRK3YXkMxa9n8Yq/EaGUWhLXbdlY8D8Ma4fKON+TR55vDuDS/nafXgi2rmCHj/3BSreVl4igNWmxjfH5CGk0/FLf9cy3r6f6IcUFlRXE4Z6XVjNrIf0HvX/RyH2BdmSccLXLv+HnAJQGUbLWr3GX7JG8TbzXS9QBA2TyHdnPN9SoC6cVdqt1wmlZ1d8v98TQ5BeAauvvdxjIZSbcoisQ62TI7oNLKzVKPQ1RIOljfnNQP27nKek4WovjazSGnGJbydHLBKnuFEZdMn6F9y+zxpEVIllFCst6of/afu4PMT2zf7352gx0o2jS636NO3B9HqdyX9lzIHCm0ypyRsn4NtmcRydN7Wpj9xjHzOiC2P6864Hkc/QMCDSABqEhsaAig2udLUwvUS8WhmcQjr10v5XsgfUGLldPTyMKQqtN19Ru2NDjaDIjNVzg/qNhX9zq5GNofQAz8jkfXJtOet06gNF87hWmbOt09lBvrEyMEu34uToVciFUr2toDbuMAZ0wf0NlmR3VUzc/mcor9w1jEN0SElq/N96JyxdoogUcvaYR0h4U7XO+wVvePVZnjyMNAondua+8yoiyButWnq/tWCh8pFs4knNoQ8lUfSkn0Pbm6R4/58qaNnex3UAvtJQ3HlxrU+1zyeibGTDcFLq3YEz1C0SckMqt7joC5vTNjumMIyqjcqTZfIX8ZlQZfwLIEsK7SOrj5/7pNjkRvwUocY7HewdnI4ICnmT56XucfJDn8c5z2rtlx/669svBPNxrFMX28xd7VVX2FoBq/qciqheNUvm2Xd2ly5EX/4bA85guzHM/5hWPCyOHT7NEB65wCnIv+d1I4p/bS42EM7T/rWsE3Eh2NH+iHoAO8ZVs5/PTUNVGSvDEViZrAPtk6fY1m0IeDXwP/cB68dSIkXHi7haBlz+cI6JRNUG3XlmQB1tWlcl3WAZFDnlXK0vu3sVcCR5PB0AOTmfLCoM57Z1vrHwVvkcPlS9lukP495Wh565xLk2zr2byNngOr923F78HMi+vMLpqcLDxgVE0Jq5ACBObxCeOkdmksBODqpkhIhO/bAgWpOYBfrdvbPCA3thVuYqKjZZDcV38PoiipuVkPD3NlH/tCYhJ/2SJyBNTnugVT37wC5IcbPMqkyFq1LN5u7Ymv3Fi7EPs3iuBoDdNRr92wRU8wOofH3oCdvRGwkrtAxDKbk1nu8WQytwqN3pEy9JDB9F59Yad9hX4EdxMYpkfXhPF1hni2zyuVeh8RlBhh9EO+AxSdsFobu+9ds6Wgd2QDfFx3hF92ce1XbS5d42CGd36rf/Zg80r8KaIMlRB4gsRu9HwB5ZjTMaESsvrIc4PtO0/5PjxyaVGwMJ9WUaTe6fqTuDsikBXGIfljI4bbAxojhuoeP3OMcaXD6W2BTmiDqQIax4fUOdo1KfsZqu48i+IQnh/RhbcH7KfakGqa2eh1HHZgZdFepxMpmc0xoQi5w4U4WFVlTP7HQsJhHGIQLmCXdqwGZxbJhswlQbvCsMyvpMkENJ5KUmrHrOElzwms4QqXcgBc3WneyTsX35lgJC7qCLLU2aYfCbJKx3XmLMwnz/9Gj5DD3IUJE0r5r44JSwZICPSsdJ8sk0wZ1LCrPE1ld+ZIHgRcGl9Ughu3Y/cMYOwAbnfUvMVSdbcpzsFy4K106DamDd2Xx6wtTyBJy9clou26wZNzknPRKXiaPreBlSYscDqkCV0L+X15ba04P2qSPjJuH6rNYjNYUk6OQ/HRebTBeQ4wKw7TrZd+RT+neu49dPtJt/xU6TghbJK7VQG9Y+ZUnADOzeljIJbkcojLLMZ+QAVnAXwPkaKgILqAzntIUG37HvUqxVIsLa8IoTC2fb1mY2KInuDPVyD91fOAveInDXMnKDNzDOCOm+oFF6AWrDG1JmsXfRKelLrV0RGBQXQQ4tMgXm28qX69vMKZAxurMn4TpEH1H2ZF8P1Z+FhBXObSvLqtuMFiCP70cmnD63dB+ZNV10RJlCxABjcKyAPZAfR6F0arrLb8Xc+UePEUEG5XQroeeWgYFgPbrBkEvDW+q1Y+5F+4zH+F2T4jGvEdYELuVVJRxiaEQSxtJGaymhtcQaLnO+Xixy/JryIi4ICcJwExrsRzSfuDR+pYgAA9YOQgAJ60KCC6WkAWXNJGK/9dIBbQiliva8yGLbIgF5AAAA", amazonStock: 76, ozonStock: 53, price: 459 },
+    { id: 4, name: "桌面氛围灯", sku: "HOME-LT04", color: "#f4e9de", image: "data:image/webp;base64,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", amazonStock: 94, ozonStock: 109, price: 239 },
+    { id: 5, name: "磁吸充电宝", sku: "TECH-PW05", color: "#e4edf4", image: "data:image/webp;base64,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", amazonStock: 8, ozonStock: 6, price: 279 },
+    { id: 6, name: "复古相机包", sku: "BAG-CM06", color: "#f0e8e2", image: "data:image/webp;base64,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", amazonStock: 67, ozonStock: 42, price: 269 },
+  ],
+  orders: [
+    { id: "404-7826913-2145087", platform: "amazon", store: "Amazon 法国站", product: 1, quantity: 1, amount: 64.99, currency: "EUR", cny: 526.42, status: "pending", time: "2026-11-23 14:32", city: "巴黎", shipping: "FBM" },
+    { id: "89421637-0024-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 2, quantity: 2, amount: 3798, currency: "RUB", cny: 338.02, status: "shipped", time: "2026-11-23 14:18", city: "莫斯科", shipping: "FBS" },
+    { id: "114-8630194-7326415", platform: "amazon", store: "Amazon 美国站", product: 3, quantity: 1, amount: 65.99, currency: "USD", cny: 471.83, status: "complete", time: "2026-11-23 13:46", city: "芝加哥", shipping: "FBA" },
+    { id: "52719348-0081-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 4, quantity: 1, amount: 2690, currency: "RUB", cny: 239.41, status: "pending", time: "2026-11-23 12:57", city: "圣彼得堡", shipping: "FBS" },
+    { id: "405-6284197-9052173", platform: "amazon", store: "Amazon 法国站", product: 5, quantity: 1, amount: 34.99, currency: "EUR", cny: 283.42, status: "shipped", time: "2026-11-23 11:41", city: "里昂", shipping: "FBM" },
+    { id: "68152743-0016-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 6, quantity: 1, amount: 2990, currency: "RUB", cny: 266.11, status: "refund", time: "2026-11-23 10:23", city: "喀山", shipping: "FBS" },
+    { id: "112-7021659-8340264", platform: "amazon", store: "Amazon 美国站", product: 2, quantity: 3, amount: 71.97, currency: "USD", cny: 514.59, status: "pending", time: "2026-11-23 09:48", city: "西雅图", shipping: "FBA" },
+    { id: "73512649-0032-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 3, quantity: 1, amount: 5190, currency: "RUB", cny: 461.91, status: "complete", time: "2026-11-22 20:12", city: "叶卡捷琳堡", shipping: "FBS" },
+    { id: "406-9721803-6714938", platform: "amazon", store: "Amazon 法国站", product: 4, quantity: 2, amount: 59.98, currency: "EUR", cny: 485.84, status: "pending", time: "2026-11-22 17:34", city: "尼斯", shipping: "FBM" },
+    { id: "111-5367814-2691048", platform: "amazon", store: "Amazon 美国站", product: 1, quantity: 1, amount: 74.99, currency: "USD", cny: 536.18, status: "shipped", time: "2026-11-22 13:12", city: "波士顿", shipping: "FBA" },
+    { id: "31582746-0065-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 5, quantity: 2, amount: 6380, currency: "RUB", cny: 567.82, status: "shipped", time: "2026-11-22 10:06", city: "新西伯利亚", shipping: "FBS" },
+    { id: "408-7813624-5921370", platform: "amazon", store: "Amazon 法国站", product: 6, quantity: 1, amount: 32.99, currency: "EUR", cny: 267.22, status: "complete", time: "2026-11-21 21:05", city: "波尔多", shipping: "FBM" },
+    { id: "21456387-0038-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 1, quantity: 1, amount: 5990, currency: "RUB", cny: 533.11, status: "shipped", time: "2026-11-21 16:53", city: "莫斯科", shipping: "FBS" },
+    { id: "113-5926457-1306482", platform: "amazon", store: "Amazon 美国站", product: 4, quantity: 1, amount: 34.99, currency: "USD", cny: 250.18, status: "refund", time: "2026-11-21 12:39", city: "奥斯汀", shipping: "FBA" },
+    { id: "38647219-0053-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 2, quantity: 1, amount: 1899, currency: "RUB", cny: 169.01, status: "complete", time: "2026-11-21 09:24", city: "克拉斯诺达尔", shipping: "FBS" },
+    { id: "407-3642798-5261708", platform: "amazon", store: "Amazon 法国站", product: 3, quantity: 2, amount: 113.98, currency: "EUR", cny: 923.24, status: "shipped", time: "2026-11-20 20:51", city: "南特", shipping: "FBM" },
+    { id: "63718429-0015-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 6, quantity: 2, amount: 5980, currency: "RUB", cny: 532.22, status: "complete", time: "2026-11-20 16:08", city: "下诺夫哥罗德", shipping: "FBS" },
+    { id: "115-2315094-8671465", platform: "amazon", store: "Amazon 美国站", product: 5, quantity: 1, amount: 39.99, currency: "USD", cny: 285.93, status: "complete", time: "2026-11-20 13:29", city: "旧金山", shipping: "FBA" },
+    { id: "94621857-0041-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 4, quantity: 1, amount: 2690, currency: "RUB", cny: 239.41, status: "pending", time: "2026-11-20 09:15", city: "彼尔姆", shipping: "FBS" },
+    { id: "402-2768914-5830267", platform: "amazon", store: "Amazon 法国站", product: 2, quantity: 4, amount: 87.96, currency: "EUR", cny: 712.48, status: "complete", time: "2026-11-19 18:44", city: "马赛", shipping: "FBM" },
+    { id: "72846591-0009-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 3, quantity: 1, amount: 5190, currency: "RUB", cny: 461.91, status: "refund", time: "2026-11-19 14:58", city: "莫斯科", shipping: "FBS" },
+    { id: "110-5132678-4916205", platform: "amazon", store: "Amazon 美国站", product: 1, quantity: 2, amount: 149.98, currency: "USD", cny: 1072.36, status: "complete", time: "2026-11-19 11:21", city: "丹佛", shipping: "FBA" },
+    { id: "41563287-0023-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 5, quantity: 1, amount: 3190, currency: "RUB", cny: 283.91, status: "shipped", time: "2026-11-19 09:14", city: "索契", shipping: "FBS" },
+    { id: "403-7429518-6204819", platform: "amazon", store: "Amazon 法国站", product: 4, quantity: 1, amount: 29.99, currency: "EUR", cny: 242.92, status: "complete", time: "2026-11-18 19:28", city: "图卢兹", shipping: "FBM" },
+    { id: "59612347-0068-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 6, quantity: 1, amount: 2990, currency: "RUB", cny: 266.11, status: "complete", time: "2026-11-18 16:48", city: "乌法", shipping: "FBS" },
+    { id: "116-3209574-8462913", platform: "amazon", store: "Amazon 美国站", product: 6, quantity: 1, amount: 37.99, currency: "USD", cny: 271.63, status: "complete", time: "2026-11-18 14:16", city: "波特兰", shipping: "FBA" },
+    { id: "83471526-0043-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 1, quantity: 2, amount: 11980, currency: "RUB", cny: 1066.22, status: "shipped", time: "2026-11-18 10:31", city: "圣彼得堡", shipping: "FBS" },
+    { id: "401-9381546-2754138", platform: "amazon", store: "Amazon 法国站", product: 5, quantity: 2, amount: 69.98, currency: "EUR", cny: 566.84, status: "complete", time: "2026-11-17 20:42", city: "里尔", shipping: "FBM" },
+    { id: "42786591-0011-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 2, quantity: 2, amount: 3798, currency: "RUB", cny: 338.02, status: "complete", time: "2026-11-17 16:39", city: "托木斯克", shipping: "FBS" },
+    { id: "117-2815946-7206318", platform: "amazon", store: "Amazon 美国站", product: 3, quantity: 1, amount: 65.99, currency: "USD", cny: 471.83, status: "shipped", time: "2026-11-17 11:33", city: "费城", shipping: "FBA" },
+    { id: "27493158-0079-1", platform: "ozon", store: "Ozon 俄罗斯站", product: 4, quantity: 1, amount: 2690, currency: "RUB", cny: 239.41, status: "complete", time: "2026-11-17 08:52", city: "沃罗涅日", shipping: "FBS" },
+  ],
+  trends: {
+    amazon: [
+      2460, 2820, 2630, 3190, 3050, 3320, 2900, 2610, 2950, 3240,
+      3870, 3510, 3680, 3020, 2770, 3130, 3580, 3310, 3860, 4260,
+      3910, 3640, 3440, 2860, 3910, 3520, 5100, 4510, 6320, 5810,
+    ],
+    ozon: [
+      1230, 1460, 1330, 1690, 1560, 1840, 1700, 1460, 1620, 1790,
+      2130, 1980, 2200, 1730, 1650, 1860, 2150, 2080, 2270, 2430,
+      2300, 2110, 1920, 1630, 2380, 2050, 3120, 2760, 3790, 3460,
+    ],
+  },
+  stores: [
+    { id: "amazon-fr", platform: "amazon", name: "Amazon 法国站", region: "法国", model: "FBM", currency: "EUR" },
+    { id: "amazon-us", platform: "amazon", name: "Amazon 美国站", region: "美国", model: "FBA", currency: "USD" },
+    { id: "ozon-ru", platform: "ozon", name: "Ozon 俄罗斯站", region: "俄罗斯", model: "FBS", currency: "RUB" },
+  ],
+};
+</script>
+<script>
+(() => {
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const charts = new WeakMap();
+  const platforms = [
+    { key: 'amazon', name: 'Amazon', color: '#6a4dfa' },
+    { key: 'ozon', name: 'Ozon', color: '#05a9c6' },
+  ];
+  const currency = new Intl.NumberFormat('zh-CN', {
+    style: 'currency',
+    currency: 'CNY',
+    currencyDisplay: 'narrowSymbol',
+    maximumFractionDigits: 0,
+  });
+  const count = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 0 });
+  let chartId = 0;
+
+  function svgNode(name, attributes = {}, label) {
+    const node = document.createElementNS(svgNamespace, name);
+    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+    if (label !== undefined) node.textContent = label;
+    return node;
+  }
+
+  function yAxisStep(maximum) {
+    const interval = Math.max(1, maximum / 4);
+    const place = 10 ** Math.floor(Math.log10(interval));
+    return [1, 2, 2.5, 5, 10].find((factor) => factor * place >= interval) * place;
+  }
+
+  function axisText(value, metric) {
+    const abbreviated = value >= 1000 ? (value / 1000) + 'k' : count.format(value);
+    return metric === 'sales' ? '¥' + abbreviated : abbreviated;
+  }
+
+  function seriesPath(points) {
+    if (!points.length) return '';
+    const path = ['M ' + points[0].join(' ')];
+    const slopes = points.slice(1).map(([x, y], index) => {
+      const [previousX, previousY] = points[index];
+      return (y - previousY) / (x - previousX);
+    });
+    const tangents = points.map((_, index) => {
+      if (index === 0) return slopes[0];
+      if (index === points.length - 1) return slopes[index - 1];
+      const before = slopes[index - 1];
+      const after = slopes[index];
+      return before * after > 0 ? (2 * before * after) / (before + after) : 0;
+    });
+
+    points.slice(1).forEach(([x, y], index) => {
+      const [previousX, previousY] = points[index];
+      const offset = (x - previousX) / 3;
+      path.push([
+        'C', previousX + offset, previousY + offset * tangents[index],
+        x - offset, y - offset * tangents[index + 1], x, y,
+      ].join(' '));
+    });
+    return path.join(' ');
+  }
+
+  function chartLabels(total, width, recent) {
+    const target = Math.min(total, width < 440 ? 5 : Number(recent) === 30 ? 6 : 7);
+    if (target <= 1) return [0];
+    return Array.from({ length: target }, (_, index) => (
+      Math.round(index * (total - 1) / (target - 1))
+    ));
+  }
+
+  function addChartStyles() {
+    if (document.getElementById('erp-chart-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'erp-chart-styles';
+    style.textContent = `
+      .erp-chart { position: relative; height: var(--erp-chart-height, 235px); min-width: 0; width: 100%; }
+      .erp-chart__svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .erp-chart__axis { fill: #737487; font-family: inherit; font-size: 12px; font-weight: 500; }
+      .erp-chart__tip {
+        position: absolute; z-index: 2; min-width: 120px; padding: 9px 11px;
+        border: 1px solid #eae8f4; border-radius: 10px; background: #fff;
+        color: #424158; box-shadow: 0 5px 16px #37306312; pointer-events: none;
+        font-size: 12px; font-weight: 550; line-height: 1.5; white-space: nowrap;
+      }
+      .erp-chart__date { color: #737487; margin-bottom: 4px; }
+      .erp-chart__value { display: flex; align-items: center; gap: 6px; }
+      .erp-chart__value strong { margin-left: auto; padding-left: 8px; font-weight: 700; color: #211d35; font-variant-numeric: tabular-nums; }
+      .erp-chart__dot { display: inline-block; flex: 0 0 6px; height: 6px; border-radius: 50%; }
+      .erp-chart__interaction { position: absolute; z-index: 1; cursor: crosshair; touch-action: pan-y; border-radius: 4px; }
+      .erp-chart__interaction:focus-visible { outline: 2px solid #6a4dfa; outline-offset: 3px; }
+      .erp-chart__curve { animation: erp-chart-appear .38s ease both; }
+      @keyframes erp-chart-appear { from { opacity: 0; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .erp-chart__curve { animation: none; } }
+    `;
+    document.head.append(style);
+  }
+
+  function renderChart(chart) {
+    const { element, options, selectedLabel, id } = chart;
+    const { amazon = [], ozon = [], labels = [], recent = '7', hidden = [], metric = 'sales' } = options;
+    const series = platforms
+      .map((platform) => ({ ...platform, values: platform.key === 'amazon' ? amazon : ozon }))
+      .filter(({ key, values }) => !hidden.includes(key) && values.length > 0);
+    const length = Math.min(labels.length, Math.max(amazon.length, ozon.length));
+    const width = Math.max(220, Math.round(element.clientWidth || 660));
+    const height = element.clientHeight || 235;
+    const xStart = width < 400 ? 40 : 47;
+    const xEnd = width - 12;
+    const yStart = 13;
+    const yEnd = height - 32;
+    const maximum = Math.max(1, ...series.flatMap(({ values }) => values));
+    const step = yAxisStep(maximum);
+    const plotX = (index) => length < 2 ? (xStart + xEnd) / 2 : xStart + (xEnd - xStart) * index / (length - 1);
+    const plotY = (value) => yEnd - (yEnd - yStart) * (value / (step * 4));
+    const svg = svgNode('svg', { class: 'erp-chart__svg', viewBox: '0 0 ' + width + ' ' + height, 'aria-hidden': 'true' });
+    const defs = svgNode('defs');
+    svg.append(defs);
+
+    for (let index = 0; index <= 4; index += 1) {
+      const value = step * index;
+      const y = plotY(value);
+      svg.append(
+        svgNode('line', {
+          x1: xStart, x2: xEnd, y1: y, y2: y, stroke: '#e9e8f1',
+          'stroke-dasharray': index === 0 ? '0' : '4 5',
+        }),
+        svgNode('text', { class: 'erp-chart__axis', x: xStart - 10, y: y + 4, 'text-anchor': 'end' }, axisText(value, metric)),
+      );
+    }
+
+    if (length > 0) {
+      chartLabels(length, width, recent).forEach((index) => {
+        svg.append(svgNode('text', {
+          class: 'erp-chart__axis',
+          x: plotX(index),
+          y: yEnd + 23,
+          'text-anchor': index === 0 && length > 1 ? 'start' : index === length - 1 && length > 1 ? 'end' : 'middle',
+        }, labels[index]));
+      });
+    }
+
+    const curves = svgNode('g', { class: 'erp-chart__curve' });
+    const areas = svgNode('g');
+    const strokes = svgNode('g');
+    curves.append(areas, strokes);
+    series.forEach(({ key, values, color }) => {
+      const points = values.slice(0, length).map((value, index) => [plotX(index), plotY(value)]);
+      if (!points.length) return;
+      const path = seriesPath(points);
+      const gradient = svgNode('linearGradient', { id: id + '-' + key, x1: 0, x2: 0, y1: 0, y2: 1 });
+      gradient.append(
+        svgNode('stop', { offset: '0%', 'stop-color': color, 'stop-opacity': key === 'amazon' ? '.17' : '.10' }),
+        svgNode('stop', { offset: '100%', 'stop-color': color, 'stop-opacity': '.015' }),
+      );
+      defs.append(gradient);
+      areas.append(svgNode('path', {
+        d: path + ' L ' + points.at(-1)[0] + ' ' + yEnd + ' L ' + points[0][0] + ' ' + yEnd + ' Z',
+        fill: 'url(#' + id + '-' + key + ')',
+      }));
+      strokes.append(svgNode('path', {
+        d: path, fill: 'none', stroke: color, 'stroke-width': '2.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+      }));
+    });
+    svg.append(curves);
+    element.replaceChildren(svg);
+
+    if (!series.length || !length) {
+      svg.append(svgNode('text', {
+        class: 'erp-chart__axis', x: (xStart + xEnd) / 2, y: (yStart + yEnd) / 2, 'text-anchor': 'middle',
+      }, '暂无可显示的数据'));
+      return;
+    }
+
+    const selection = svgNode('g');
+    svg.append(selection);
+
+    const tip = document.createElement('div');
+    tip.className = 'erp-chart__tip';
+    tip.setAttribute('aria-hidden', 'true');
+
+    const interaction = document.createElement('div');
+    interaction.className = 'erp-chart__interaction';
+    interaction.tabIndex = 0;
+    interaction.setAttribute('role', 'slider');
+    interaction.setAttribute('aria-label', metric === 'sales' ? '按日期查看销售额' : '按日期查看订单量');
+    interaction.setAttribute('aria-valuemin', '1');
+    interaction.setAttribute('aria-valuemax', String(length));
+    Object.assign(interaction.style, {
+      top: yStart + 'px',
+      left: xStart + 'px',
+      width: xEnd - xStart + 'px',
+      height: yEnd - yStart + 'px',
+    });
+    element.append(interaction, tip);
+
+    function select(index) {
+      const current = Math.min(length - 1, Math.max(0, index));
+      const x = plotX(current);
+      const displayed = series.filter(({ values }) => values[current] !== undefined);
+      const primaryY = plotY(displayed[0]?.values[current] ?? 0);
+      const valueText = (value) => metric === 'sales' ? currency.format(value) : count.format(value) + ' 单';
+      chart.selectedLabel = labels[current];
+      chart.selectedIndex = current;
+
+      selection.replaceChildren(svgNode('line', {
+        x1: x, x2: x, y1: yStart, y2: yEnd, stroke: '#a59bc8', 'stroke-dasharray': '3 4',
+      }));
+      displayed.forEach(({ values, color }, position) => {
+        const y = plotY(values[current]);
+        if (position === 0) selection.append(svgNode('circle', { cx: x, cy: y, r: 9, fill: color, opacity: '.13' }));
+        selection.append(svgNode('circle', {
+          cx: x, cy: y, r: position === 0 ? 4.7 : 4, fill: '#fff', stroke: color, 'stroke-width': '2.3',
+        }));
+      });
+
+      const date = document.createElement('div');
+      date.className = 'erp-chart__date';
+      date.textContent = labels[current];
+      tip.replaceChildren(date);
+      displayed.forEach(({ name, values, color }) => {
+        const row = document.createElement('div');
+        row.className = 'erp-chart__value';
+        const dot = document.createElement('span');
+        dot.className = 'erp-chart__dot';
+        dot.style.background = color;
+        const value = document.createElement('strong');
+        value.textContent = valueText(values[current]);
+        row.append(dot, name, value);
+        tip.append(row);
+      });
+      const tipWidth = tip.offsetWidth;
+      const left = x + tipWidth + 16 < xEnd ? x + 14 : Math.max(xStart, x - tipWidth - 14);
+      tip.style.left = left + 'px';
+      tip.style.top = Math.max(yStart + 3, Math.min(primaryY - 27, yEnd - tip.offsetHeight - 3)) + 'px';
+      interaction.setAttribute('aria-valuenow', String(current + 1));
+      interaction.setAttribute('aria-valuetext', [
+        labels[current],
+        ...displayed.map(({ name, values }) => name + ' ' + valueText(values[current])),
+      ].join('，'));
+    }
+
+    interaction.addEventListener('pointermove', (event) => {
+      const bounds = interaction.getBoundingClientRect();
+      const index = Math.round((event.clientX - bounds.left) / bounds.width * (length - 1));
+      if (index !== chart.selectedIndex) select(index);
+    });
+    interaction.addEventListener('pointerdown', (event) => {
+      const bounds = interaction.getBoundingClientRect();
+      select(Math.round((event.clientX - bounds.left) / bounds.width * (length - 1)));
+    });
+    interaction.addEventListener('keydown', (event) => {
+      const keyTargets = {
+        ArrowLeft: chart.selectedIndex - 1,
+        ArrowDown: chart.selectedIndex - 1,
+        ArrowRight: chart.selectedIndex + 1,
+        ArrowUp: chart.selectedIndex + 1,
+        Home: 0,
+        End: length - 1,
+      };
+      if (!Object.hasOwn(keyTargets, event.key)) return;
+      event.preventDefault();
+      select(keyTargets[event.key]);
+    });
+
+    const retainedIndex = labels.indexOf(selectedLabel);
+    select(retainedIndex >= 0 ? retainedIndex : Math.max(0, length - 2));
+  }
+
+  window.drawSalesChart = (options) => {
+    const mount = document.getElementById('chartCanvas');
+    if (!mount) return;
+    addChartStyles();
+    let chart = charts.get(mount);
+    if (!chart) {
+      const element = document.createElement('div');
+      element.className = 'erp-chart';
+      element.setAttribute('role', 'group');
+      mount.replaceChildren(element);
+      chart = { element, id: 'erp-sales-chart-' + ++chartId, options };
+      charts.set(mount, chart);
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(([entry]) => {
+          const width = Math.round(entry.contentRect.width);
+          const height = Math.round(entry.contentRect.height);
+          if (width > 0 && height > 0 && (width !== chart.width || height !== chart.height)) {
+            chart.width = width;
+            chart.height = height;
+            renderChart(chart);
+          }
+        });
+        observer.observe(element);
+      }
+    }
+    chart.element.setAttribute('aria-label', options.metric === 'orders' ? '订单趋势' : '销售趋势');
+    if (chart.options.recent !== options.recent) chart.selectedLabel = undefined;
+    chart.options = options;
+    chart.width = chart.element.clientWidth;
+    chart.height = chart.element.clientHeight;
+    renderChart(chart);
+  };
+})();
+</script>
+<script>
+"use strict";
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const app = $("#workspace");
+const drawer = $("#drawer");
+const modal = $("#modal");
+const overlay = $("#overlay");
+const topPopover = $("#topPopover");
+const names = { all: "全部平台", amazon: "Amazon", ozon: "Ozon" };
+const sections = {
+  overview: ["运营总览", "grid"],
+  orders: ["订单管理", "clipboard"],
+  products: ["商品管理", "package"],
+  inventory: ["库存管理", "boxes"],
+  stores: ["店铺管理", "store"],
+};
+const orderStatuses = { all: "全部订单", pending: "待发货", shipped: "已发货", complete: "已完成", refund: "已退款" };
+const productIcons = ["headphones", "coffee", "keyboard", "lightbulb", "battery", "briefcase"];
+const productsById = new Map(ERP_DATA.products.map(product => [product.id, product]));
+const platforms = ["amazon", "ozon"];
+const pageSize = 8;
+const number = new Intl.NumberFormat("zh-CN");
+const money = (amount, currency = "CNY", digits = currency === "CNY" || currency === "RUB" ? 0 : 2) => new Intl.NumberFormat("zh-CN", { style: "currency", currency, minimumFractionDigits: digits, maximumFractionDigits: digits }).format(amount).replaceAll("CN¥", "¥");
+const endDate = new Date(Date.UTC(2026, 10, 23));
+const sum = values => values.reduce((total, value) => total + value, 0);
+const storageKey = "honala-erp-demo-v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}") || {}; } catch {}
+const state = {
+  view: "overview", platform: "all", days: 7, metric: "sales", hidden: [], status: "all",
+  query: "", store: "all", orderSort: "newest", orderPage: 1, lowOnly: false,
+  stock: { ...saved.stock }, dispatched: { ...saved.dispatched }, sync: "14:36",
+  unread: true, popover: "", activeDialog: "", dialogID: null,
+};
+let toastTimer;
+let previousFocus;
+let syncing = false;
+
+function persist() {
+  try { localStorage.setItem(storageKey, JSON.stringify({ stock: state.stock, dispatched: state.dispatched })); } catch {}
+}
+function shortDate(daysAgo) {
+  const date = new Date(endDate.getTime() - daysAgo * 86400000);
+  return `${date.getUTCMonth() + 1}/${date.getUTCDate()}`;
+}
+function storesInScope() {
+  return ERP_DATA.stores.filter(store => state.platform === "all" || store.platform === state.platform);
+}
+function stockOf(product, platform) {
+  const base = platform === "amazon" ? product.amazonStock : product.ozonStock;
+  return base + (Number(state.stock[`${product.id}-${platform}`]) || 0);
+}
+function stockTotal(product) {
+  return state.platform === "all" ? sum(platforms.map(platform => stockOf(product, platform))) : stockOf(product, state.platform);
+}
+function stockStatus(product) {
+  const amount = state.platform === "all" ? Math.min(...platforms.map(platform => stockOf(product, platform))) : stockTotal(product);
+  if (amount === 0) return "out";
+  return amount < 15 ? "low" : "ok";
+}
+function scopedOrders() {
+  return ERP_DATA.orders.filter(order => state.platform === "all" || order.platform === state.platform);
+}
+function statusOf(order) {
+  return state.dispatched[order.id] && order.status === "pending" ? "shipped" : order.status;
+}
+function revenue(platform, days = state.days) {
+  return sum(ERP_DATA.trends[platform].slice(-days));
+}
+function purchaseSeries(platform) {
+  const divisor = platform === "amazon" ? 133 : 118;
+  return ERP_DATA.trends[platform].map((amount, index) => Math.round(amount / divisor + (index % 4) - 1));
+}
+function selectedPlatforms() {
+  return state.platform === "all" ? platforms : [state.platform];
+}
+function labelValue(value) {
+  return number.format(value);
+}
+function statusPill(status, label = orderStatuses[status]) {
+  return `<span class="status ${status}"><i></i>${label}</span>`;
+}
+function control(label, glyph, data, main = false) {
+  return `<button type="button" class="control${main ? " primary" : ""}" ${data}>${icon(glyph, 16)}<span>${label}</span></button>`;
+}
+function selectControl(id, accessibleLabel, entries, selected, glyph = "") {
+  return `<label class="select-wrap${glyph ? " with-icon" : ""}">
+    ${glyph ? `<span class="select-icon">${icon(glyph, 15)}</span>` : ""}
+    <select id="${id}" aria-label="${accessibleLabel}">${entries.map(([value, label]) => `<option value="${value}"${String(value) === String(selected) ? " selected" : ""}>${label}</option>`).join("")}</select>
+    <span class="select-caret">${icon("chevronDown", 15)}</span>
+  </label>`;
+}
+function searchInput(id, placeholder) {
+  return `<label class="field-search">${icon("search", 16)}<input id="${id}" type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off"></label>`;
+}
+function picture(product, size = "", extra = "") {
+  return `<span class="thumb ${size} ${extra}" style="background:${product.color}">${icon(productIcons[product.id - 1], size === "large" ? 45 : 17)}<img src="${product.image}" alt="" draggable="false" decoding="async"></span>`;
+}
+function empty(iconName, heading, message) {
+  return `<div class="empty">${icon(iconName, 27)}<strong>${heading}</strong><span>${message}</span></div>`;
+}
+function cardHead(title, subtitle, action = "") {
+  return `<header class="card-head"><div><h2>${title}</h2>${subtitle ? `<p>${subtitle}</p>` : ""}</div>${action}</header>`;
+}
+function pageHead(title, description, actions = "") {
+  return `<div class="page-heading"><div><h1>${title}</h1><p>${description}</p></div>${actions ? `<div class="page-actions">${actions}</div>` : ""}</div>`;
+}
+function platformSelect() {
+  return selectControl("platformFilter", "筛选平台", Object.entries(names), state.platform, "globe");
+}
+function nav() {
+  $("#breadcrumb").textContent = sections[state.view][0];
+  $("#navPrimary").innerHTML = Object.entries(sections).map(([key, [label, glyph]]) => {
+    const active = state.view === key;
+    return `<button class="nav-link${active ? " on" : ""}" data-view="${key}" ${active ? 'aria-current="page"' : ""}><span>${icon(glyph, 18)}</span><span>${label}</span></button>`;
+  }).join("");
+  $("#navPlatforms").innerHTML = platforms.map(platform => {
+    const active = state.platform === platform;
+    return `<button class="nav-link platform-nav${active ? " on" : ""}" data-platform="${platform}" data-from="sidebar" aria-pressed="${active}"><span>${platformIcon(platform, 24)}</span><span>${names[platform]}</span><span class="nav-tail">${icon("chevronRight", 13)}</span></button>`;
+  }).join("");
+}
+function comparison(current, previous) {
+  if (!previous || state.days === 30) return `<span>${shortDate(state.days - 1)} – ${shortDate(0)}</span>`;
+  const change = (current - previous) * 100 / previous;
+  const negative = change < 0;
+  return `<span class="delta${negative ? " negative" : ""}">${icon(negative ? "trendDown" : "trend", 13)}${negative ? "−" : "+"}${Math.abs(change).toFixed(1)}%</span><span>较上一周期</span>`;
+}
+function kpi(label, value, glyph, tone, footer, action) {
+  return `<button class="kpi" ${action}>
+    <span class="kpi-top"><span class="kpi-icon tone-${tone}">${icon(glyph, 17)}</span>${label}</span>
+    <span class="kpi-value" style="display:block">${value}</span>
+    <span class="kpi-bottom">${footer}</span>
+  </button>`;
+}
+function dashboard() {
+  const available = selectedPlatforms();
+  const currentRevenue = sum(available.map(platform => revenue(platform)));
+  const previousRevenue = sum(available.map(platform => sum(ERP_DATA.trends[platform].slice(-2 * state.days, -state.days))));
+  const currentUnits = sum(available.map(platform => sum(purchaseSeries(platform).slice(-state.days))));
+  const previousUnits = sum(available.map(platform => sum(purchaseSeries(platform).slice(-2 * state.days, -state.days))));
+  const orders = scopedOrders();
+  const pending = orders.filter(order => statusOf(order) === "pending");
+  const low = ERP_DATA.products.filter(product => stockStatus(product) !== "ok");
+  const art = `<div class="hero-art" aria-hidden="true"><span class="art-grid"></span><span class="orbit"></span><span class="orbit second"></span><span class="orbit third"></span><span class="orbit-point p1"></span><span class="orbit-point p2"></span><span class="orbit-point p3"></span><span class="hero-prism"></span><span class="hero-orb"></span><span class="hero-orb small"></span><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-star star-c">✦</span></div>`;
+  const date = selectControl("dateRange", "统计日期范围", [[7, "近 7 天"], [14, "近 14 天"], [30, "近 30 天"]], state.days, "calendar");
+  const ref = syncing ? `<button type="button" class="control primary spinning" disabled>${icon("rotate", 16)}同步中</button>` : control("同步数据", "rotate", "data-sync", true);
+  return `
+    ${pageHead("运营总览", "2026 年 11 月 23 日，星期一", date + ref)}
+    <section class="hero" aria-label="切换经营范围">${art}<div class="hero-content">
+      <div class="hero-caption">${icon("globe", 15)}销售渠道 · ${storesInScope().length} 家店铺</div>
+      <h2>${state.platform === "all" ? "Amazon 与 Ozon 经营看板" : `${names[state.platform]} 经营看板`}</h2>
+      <div class="hero-tabs">${Object.entries(names).map(([platform, label]) => `<button type="button" class="hero-tab${state.platform === platform ? " selected" : ""}" data-platform="${platform}" aria-pressed="${state.platform === platform}">${platform === "all" ? icon("layers", 15) : platformIcon(platform, 17)}${label}</button>`).join("")}</div>
+    </div></section>
+    <section class="kpi-grid" aria-label="经营数据">
+      ${kpi("销售额", money(currentRevenue), "wallet", "violet", comparison(currentRevenue, previousRevenue), 'data-view="overview" data-sales-kpi')}
+      ${kpi("订单量", labelValue(currentUnits), "cart", "blue", comparison(currentUnits, previousUnits), 'data-view="orders"')}
+      ${kpi("待发货", labelValue(pending.length), "clock", "amber", `<span class="delta neutral">${pending.length ? "待处理" : "已清空"}</span><span>演示订单</span>`, 'data-view="orders" data-set-status="pending"')}
+      ${kpi("库存预警", labelValue(low.length), "boxes", "green", `<span class="delta${low.length ? " neutral" : ""}">${low.length ? "需补货" : "库存正常"}</span><span>低于 15 件</span>`, 'data-view="inventory" data-low="true"')}
+    </section>
+    <div class="dashboard-grid">
+      <section class="card trend-card" id="trendCard">
+        ${cardHead(state.metric === "sales" ? "销售趋势" : "订单趋势", `统计区间 · ${shortDate(state.days - 1)} – ${shortDate(0)} · ${state.metric === "sales" ? "人民币 CNY" : "笔"}`, `<div class="segment" aria-label="趋势指标">
+          <button type="button" data-metric="sales" class="${state.metric === "sales" ? "on" : ""}" aria-pressed="${state.metric === "sales"}">销售额</button>
+          <button type="button" data-metric="orders" class="${state.metric === "orders" ? "on" : ""}" aria-pressed="${state.metric === "orders"}">订单量</button>
+        </div>`)}
+        <div class="chart-legend" aria-label="显示渠道">${available.map(platform => `<button class="legend-button" data-series="${platform}" aria-pressed="${!state.hidden.includes(platform)}"><span class="legend-dot ${platform}"></span>${names[platform]}</button>`).join("")}</div>
+        <div class="chart-canvas" id="chartCanvas"></div>
+      </section>
+      ${channelCard()}
+    </div>
+    <div class="dashboard-grid lower">
+      <section class="card table-card">
+        ${cardHead("最近订单", "保留各站点的原币金额", '<button class="text-button" data-view="orders">查看全部</button>')}
+        ${orderTable(orders.slice(0, 6), true)}
+      </section>
+      ${inventoryPreview()}
+    </div>
+  `;
+}
+function channelCard() {
+  const amounts = Object.fromEntries(platforms.map(platform => [platform, revenue(platform)]));
+  const total = sum(Object.values(amounts));
+  return `<section class="card channel-card">
+    ${cardHead("渠道表现", "各平台销售额与占比")}
+    <div class="channel-content">${platforms.map(platform => {
+      const share = Math.round(100 * amounts[platform] / total);
+      const count = ERP_DATA.stores.filter(store => store.platform === platform).length;
+      return `<button type="button" data-platform="${platform}" class="channel-item ${platform}" aria-pressed="${state.platform === platform}">
+        <span class="channel-top">${platformIcon(platform, 26)}<span class="channel-name">${names[platform]}</span><strong class="channel-number">${money(amounts[platform])}</strong></span>
+        <span class="channel-bot"><span>${count} 家店铺</span><strong>${share}%</strong></span>
+        <span class="progress"><span style="width:${share}%"></span></span>
+      </button>`;
+    }).join("")}</div>
+    <div class="channel-foot"><span><i></i>上次同步 ${state.sync}</span><button class="text-button" data-view="stores">店铺详情</button></div>
+  </section>`;
+}
+function orderTable(orders, preview = false) {
+  if (!orders.length) return empty("inbox", "没有匹配的订单", "试试调整搜索词或筛选条件。");
+  return `<div class="table-shell"><table class="data-table${preview ? " order-preview" : " full-orders"}">
+    <thead><tr><th scope="col">订单编号</th><th scope="col">商品</th><th scope="col">平台</th><th scope="col">实付金额</th><th scope="col">下单时间</th><th scope="col">状态</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+    <tbody>${orders.map(order => {
+      const product = productsById.get(order.product);
+      return `<tr>
+        <td><button class="order-id cell-button" data-order="${order.id}">${order.id}</button><small class="cell-sub order-meta" ${preview ? 'style="display:none"' : ""}>${order.store}</small></td>
+        <td><span class="product-inline">${picture(product)}<span><strong>${product.name}</strong><small class="cell-sub">${product.sku}</small></span></span></td>
+        <td><span class="platform-inline">${platformIcon(order.platform, 19)}<span>${names[order.platform]}</span></span></td>
+        <td><strong class="money-cell">${money(order.amount, order.currency)}</strong>${preview ? "" : `<small class="cell-sub">≈ ${money(order.cny, "CNY", 2)}</small>`}</td>
+        <td><span class="money-cell">${order.time.slice(5,10).replace("-", "/")}</span><small class="cell-sub">${order.time.slice(11)}</small></td>
+        <td>${statusPill(statusOf(order))}</td>
+        <td><button class="icon-button row-detail" data-order="${order.id}" aria-label="查看订单 ${order.id}">${icon("chevronRight", 16)}</button></td>
+      </tr>`;
+    }).join("")}</tbody>
+  </table></div>`;
+}
+function inventoryPreview() {
+  const products = [...ERP_DATA.products].sort((a, b) => stockTotal(a) - stockTotal(b));
+  const warnings = products.filter(product => stockStatus(product) !== "ok");
+  return `<section class="card inventory-card">
+    ${cardHead("库存监控", "优先展示库存较少的商品", '<button class="text-button" data-view="inventory">查看库存</button>')}
+    ${warnings.length ? `<button class="low-stock" data-view="inventory" data-low="true">${icon("alert", 16)}<strong>${warnings.length} 个商品需要补货</strong><small>去查看</small></button>` : ""}
+    <div class="inventory-list">${products.slice(0, 4).map(product => `<button class="stock-item" data-product="${product.id}">${picture(product)}
+      <span class="stock-info"><strong>${product.name}</strong><small>${product.sku}</small></span>
+      <span class="stock-count${stockStatus(product) !== "ok" ? " warn" : ""}">${labelValue(stockTotal(product))} 件</span>
+    </button>`).join("")}</div>
+  </section>`;
+}
+function filteredOrders() {
+  const query = state.query.trim().toLowerCase();
+  const orders = scopedOrders().filter(order => {
+    if (state.status !== "all" && statusOf(order) !== state.status) return false;
+    if (state.store !== "all" && ERP_DATA.stores.find(store => store.id === state.store)?.name !== order.store) return false;
+    const product = productsById.get(order.product);
+    return !query || [order.id, order.store, product.name, product.sku, order.city].some(value => value.toLowerCase().includes(query));
+  });
+  return state.orderSort === "oldest" ? orders.reverse() : orders;
+}
+function ordersBody() {
+  const orders = filteredOrders();
+  const pages = Math.max(1, Math.ceil(orders.length / pageSize));
+  state.orderPage = Math.min(state.orderPage, pages);
+  const start = (state.orderPage - 1) * pageSize;
+  return `${orderTable(orders.slice(start, start + pageSize))}
+    <footer class="pagination"><span>共 ${orders.length} 条订单${orders.length ? ` · 显示 ${start + 1}–${Math.min(start + pageSize, orders.length)}` : ""}</span>
+      <div class="pager" aria-label="订单分页">
+        <button type="button" data-page="${state.orderPage - 1}" aria-label="上一页" ${state.orderPage === 1 ? "disabled" : ""}>${icon("chevronLeft", 16)}</button>
+        ${Array.from({ length: pages }, (_, index) => index + 1).map(page => `<button type="button" data-page="${page}" ${page === state.orderPage ? 'aria-current="page"' : ""}>${page}</button>`).join("")}
+        <button type="button" data-page="${state.orderPage + 1}" aria-label="下一页" ${state.orderPage === pages ? "disabled" : ""}>${icon("chevronRight", 16)}</button>
+      </div>
+    </footer>`;
+}
+function ordersPage() {
+  const eligible = scopedOrders();
+  const storeList = [["all", "全部店铺"], ...storesInScope().map(store => [store.id, store.name])];
+  return `
+    ${pageHead("订单管理", "查找 Amazon 和 Ozon 的订单，查看履约与原币金额。", control("导出订单", "download", "data-export", true))}
+    <section class="card table-card">
+      <div class="filter-area">
+        <div class="status-tabs" aria-label="筛选订单状态">${Object.entries(orderStatuses).map(([status, label]) => `<button class="filter-tab" data-status="${status}" aria-pressed="${status === state.status}">${label}<span class="tab-count">${status === "all" ? eligible.length : eligible.filter(order => statusOf(order) === status).length}</span></button>`).join("")}</div>
+        <div class="filter-row">
+          ${searchInput("orderSearch", "订单号、SKU、商品或城市")}
+          ${platformSelect()}
+          ${selectControl("storeFilter", "筛选店铺", storeList, state.store)}
+          ${selectControl("orderSort", "排序方式", [["newest", "最新下单"], ["oldest", "最早下单"]], state.orderSort)}
+        </div>
+      </div>
+      <div id="orderResults">${ordersBody()}</div>
+    </section>`;
+}
+function productsPage() {
+  return `
+    ${pageHead("商品管理", "查看两平台共用的 SKU 和可售库存。", platformSelect())}
+    <div class="collection">${ERP_DATA.products.map(product => `<article class="card product-card">
+      ${picture(product, "large", "product-picture")}
+      <div class="product-details"><h2>${product.name}</h2><small>${product.sku}</small>
+        <div class="stock-bar">${selectedPlatforms().map(platform => `<span class="platform-inline">${platformIcon(platform, 17)}<span>${stockOf(product, platform)} 件</span></span>`).join("")}</div>
+        <div class="product-summary"><strong>${money(product.price)}</strong><button type="button" class="text-button" data-product="${product.id}">商品详情</button></div>
+      </div>
+    </article>`).join("")}</div>`;
+}
+function inventoryPage() {
+  const products = [...ERP_DATA.products].sort((a, b) => stockTotal(a) - stockTotal(b)).filter(product => !state.lowOnly || stockStatus(product) !== "ok");
+  const visible = selectedPlatforms();
+  return `
+    ${pageHead("库存管理", "低于 15 件的渠道库存会触发补货提示。", platformSelect())}
+    <section class="card table-card">
+      <div class="filter-area"><div class="filter-row"><div class="segment" aria-label="库存范围"><button type="button" data-stock-filter="all" class="${!state.lowOnly ? "on" : ""}" aria-pressed="${!state.lowOnly}">全部库存</button><button type="button" data-stock-filter="low" class="${state.lowOnly ? "on" : ""}" aria-pressed="${state.lowOnly}">仅看预警</button></div></div></div>
+      ${products.length ? `<div class="table-shell"><table class="data-table">
+        <thead><tr><th scope="col">商品 / SKU</th>${visible.map(platform => `<th scope="col">${names[platform]} 库存</th>`).join("")}<th scope="col">可售合计</th><th scope="col">状态</th><th scope="col"><span class="sr-only">操作</span></th></tr></thead>
+        <tbody>${products.map(product => {
+          const status = stockStatus(product);
+          return `<tr><td><span class="product-inline">${picture(product)}<span><strong>${product.name}</strong><small class="cell-sub">${product.sku}</small></span></span></td>
+          ${visible.map(platform => `<td><strong class="stock-count${stockOf(product, platform) < 15 ? " warn" : ""}">${stockOf(product, platform)} 件</strong></td>`).join("")}
+          <td class="money-cell">${stockTotal(product)} 件</td><td>${statusPill(status, { ok: "库存正常", low: "库存偏低", out: "缺货" }[status])}</td><td><button class="text-button" data-product="${product.id}">查看库存</button></td></tr>`;
+        }).join("")}</tbody>
+      </table></div>` : empty("checkCircle", "库存充足", "当前渠道没有需要补货的商品。")}
+    </section>`;
+}
+function storesPage() {
+  return `
+    ${pageHead("店铺管理", "查看店铺站点、结算币种和履约方式。", platformSelect())}
+    <div class="collection">${storesInScope().map(store => {
+      const orders = ERP_DATA.orders.filter(order => order.store === store.name);
+      const pending = orders.filter(order => statusOf(order) === "pending").length;
+      return `<article class="card store-card">
+        <header class="store-top">${platformIcon(store.platform, 43)}<div><h2>${store.name}</h2><small>${store.region} · ${store.currency} · ${store.model}</small></div></header>
+        <div class="store-metrics"><span>演示订单<strong>${orders.length} 笔</strong></span><span>待发货<strong>${pending} 笔</strong></span><span>状态${statusPill("ok", "演示启用")}</span></div>
+        <button class="text-button" data-store-orders="${store.id}">查看该店订单</button>
+      </article>`;
+    }).join("")}</div>`;
+}
+const pages = { overview: dashboard, orders: ordersPage, products: productsPage, inventory: inventoryPage, stores: storesPage };
+function plot() {
+  const count = state.days;
+  const series = platform => state.metric === "sales" ? ERP_DATA.trends[platform] : purchaseSeries(platform);
+  const labels = Array.from({ length: count }, (_, index) => shortDate(count - index - 1));
+  drawSalesChart({
+    amazon: series("amazon").slice(-count), ozon: series("ozon").slice(-count),
+    labels, recent: String(count), metric: state.metric,
+    hidden: platforms.filter(platform => state.hidden.includes(platform) || !selectedPlatforms().includes(platform)),
+  });
+}
+function render(animate = false) {
+  nav();
+  app.innerHTML = `<div class="${animate ? "page-enter" : ""}">${pages[state.view]()}</div>`;
+  if (state.view === "overview") plot();
+  if (state.view === "orders") $("#orderSearch").value = state.query;
+}
+
+function setView(view, options = {}) {
+  state.view = view;
+  state.status = options.status || "all";
+  state.store = options.store || "all";
+  state.query = "";
+  state.orderPage = 1;
+  state.lowOnly = !!options.lowOnly;
+  render(true);
+  if (options.focus) app.focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+  toggleMobile(false);
+}
+function setPlatform(platform, fromSidebar = false) {
+  if (platform === state.platform && fromSidebar) platform = "all";
+  state.platform = platform;
+  state.hidden = [];
+  state.store = "all";
+  state.orderPage = 1;
+  if (fromSidebar) {
+    setView("overview", { focus: true });
+    return;
+  }
+  render();
+}
+function toggleMobile(open) {
+  $("#sidebar").classList.toggle("open", open);
+  $("#mobileShade").hidden = !open;
+  $("#mobileToggle").setAttribute("aria-expanded", String(open));
+}
+function toast(message) {
+  $("#toastMessage").textContent = message;
+  const element = $("#toast");
+  element.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { element.hidden = true; }, 3250);
+}
+function openOverlay(kind, id = null) {
+  if (!state.activeDialog) previousFocus = document.activeElement;
+  closePopover();
+  state.activeDialog = kind;
+  state.dialogID = id;
+  overlay.hidden = false;
+  drawer.hidden = kind === "search" || kind === "guide";
+  modal.hidden = !drawer.hidden;
+  $(".shell").inert = true;
+  $("#sidebar").inert = true;
+  document.body.style.overflow = "hidden";
+}
+function closeOverlay(restoreFocus = true) {
+  if (!state.activeDialog) return;
+  overlay.hidden = drawer.hidden = modal.hidden = true;
+  state.activeDialog = "";
+  state.dialogID = null;
+  $(".shell").inert = false;
+  $("#sidebar").inert = false;
+  document.body.style.overflow = "";
+  if (restoreFocus) {
+    const target = previousFocus?.isConnected ? previousFocus : app;
+    target.focus({ preventScroll: true });
+  }
+  previousFocus = null;
+}
+function dialogHeader(title, subtitle) {
+  return `<header class="drawer-head"><div><h2 id="drawerTitle">${title}</h2><p>${subtitle}</p></div><button class="icon-button" data-close-dialog aria-label="关闭详情">${icon("x", 20)}</button></header>`;
+}
+function details(rows) {
+  return `<dl class="detail-list">${rows.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
+}
+function showOrder(id, focus = true) {
+  const order = ERP_DATA.orders.find(item => item.id === id);
+  if (!order) return;
+  const product = productsById.get(order.product);
+  const status = statusOf(order);
+  openOverlay("order", id);
+  drawer.innerHTML = `
+    ${dialogHeader("订单详情", order.store)}
+    <div class="drawer-main">
+      <section class="drawer-section">
+        <h3>订单信息</h3>
+        ${details([
+          ["订单编号", `${order.id}<button class="icon-button copy-button" data-copy="${order.id}" aria-label="复制订单编号">${icon("copy", 15)}</button>`],
+          ["当前状态", statusPill(status)],
+          ["下单时间", order.time],
+          ["配送城市", order.city],
+          ["履约方式", order.shipping],
+        ])}
+      </section>
+      <section class="drawer-section">
+        <h3>商品与金额</h3>
+        <div class="product-inline">${picture(product, "big")}<span><h3>${product.name}</h3><small class="cell-sub">${product.sku} · ${order.quantity} 件</small></span></div>
+        ${details([["买家实付", money(order.amount, order.currency)], ["折合人民币", money(order.cny, "CNY", 2)]])}
+      </section>
+      <section class="drawer-section"><h3>履约进度</h3><span class="delivery-status">${icon(status === "pending" ? "clock" : status === "shipped" ? "truck" : status === "refund" ? "rotate" : "checkCircle", 17)}${{pending:"等待发货", shipped:"商品已交付承运商", complete:"订单已完成", refund:"退款已处理"}[status]}</span></section>
+    </div>
+    <footer class="drawer-foot">${status === "pending" ? `<small>仅更新演示订单</small>${control("模拟发货", "truck", `data-dispatch="${id}"`, true)}` : control("关闭详情", "x", "data-close-dialog")}</footer>`;
+  if (focus) $("[data-close-dialog]", drawer).focus();
+}
+function showProduct(id, focus = true) {
+  const product = productsById.get(Number(id));
+  if (!product) return;
+  const status = stockStatus(product);
+  openOverlay("product", product.id);
+  drawer.innerHTML = `
+    ${dialogHeader(state.view === "inventory" ? "库存详情" : "商品详情", product.sku)}
+    <div class="drawer-main">
+      <section class="drawer-section"><div class="product-inline">${picture(product, "big")}<span><h3>${product.name}</h3><small class="cell-sub">参考售价 ${money(product.price)}</small></span>${statusPill(status, {ok:"库存正常", low:"库存偏低", out:"缺货"}[status])}</div></section>
+      <section class="drawer-section"><h3>各平台可售库存</h3>${details(platforms.map(platform => [
+        `<span class="platform-inline">${platformIcon(platform, 22)}<span>${names[platform]}</span></span>`,
+        `<span class="stock-count${stockOf(product, platform) < 15 ? " warn" : ""}">${stockOf(product, platform)} 件</span>`,
+      ]))}
+      </section>
+      <section class="drawer-section"><h3>模拟补货</h3><div class="row-actions">${platforms.map(platform => control(`${names[platform]} +20 件`, "plus", `data-restock="${platform}" data-product-id="${id}"`)).join("")}</div></section>
+    </div>
+    <footer class="drawer-foot"><small>补货记录保存在当前浏览器</small>${control("完成", "check", "data-close-dialog", true)}</footer>`;
+  if (focus) $("[data-close-dialog]", drawer).focus();
+}
+function openGuide() {
+  openOverlay("guide");
+  modal.innerHTML = `<header class="modal-header"><h2>使用指南</h2><button class="icon-button" aria-label="关闭指南" data-close-dialog>${icon("x", 19)}</button></header>
+  <ul class="guide-list">
+    <li>在运营总览切换 Amazon 或 Ozon，点击趋势图查看每日数据。</li>
+    <li>按 Ctrl K 或 ⌘ K 搜索订单、商品名称或 SKU。</li>
+    <li>打开待发货订单可以模拟发货，打开库存详情可以模拟补货。</li>
+    <li>订单列表支持按平台、店铺和状态筛选，并导出当前结果为 CSV。</li>
+    <li>页面使用模拟数据。发货和补货只保存在当前浏览器。</li>
+  </ul>`;
+  $("[data-close-dialog]", modal).focus();
+}
+function searchMatches(query) {
+  const term = query.trim().toLowerCase();
+  const matchesProduct = product => [product.name, product.sku].some(value => value.toLowerCase().includes(term));
+  const matchesOrder = order => [order.id, order.store, order.city].some(value => value.toLowerCase().includes(term));
+  const products = term ? ERP_DATA.products.filter(matchesProduct).slice(0, 4) : [];
+  const orders = term ? ERP_DATA.orders.filter(order => matchesOrder(order) || matchesProduct(productsById.get(order.product))).slice(0, 5) : ERP_DATA.orders.slice(0, 3);
+  return `${products.length ? `<div class="results-header">商品</div>${products.map(product =>
+    `<button class="search-result" data-product="${product.id}">${picture(product)}<span><strong>${product.name}</strong><small>${product.sku}</small></span>${icon("chevronRight",16)}</button>`).join("")}` : ""}
+    ${orders.length ? `<div class="results-header">${term ? "订单" : "最近订单"}</div>${orders.map(order =>
+      `<button class="search-result" data-order="${order.id}">${platformIcon(order.platform, 25)}<span><strong>${order.id}</strong><small>${order.store} · ${productsById.get(order.product).name}</small></span>${icon("chevronRight",16)}</button>`).join("")}` : ""}
+    ${!products.length && !orders.length ? empty("search", "没有匹配的结果", "试试订单号、商品名称或 SKU。") : ""}`;
+}
+function openSearch() {
+  if (state.activeDialog === "search") { $("#globalQuery").focus(); return; }
+  openOverlay("search");
+  modal.innerHTML = `<header class="modal-header"><h2>搜索工作台</h2><button class="icon-button" aria-label="关闭搜索" data-close-dialog>${icon("x", 19)}</button></header>
+    ${searchInput("globalQuery", "搜索订单、商品、SKU")}
+    <div id="globalResults">${searchMatches("")}</div>`;
+  $("#globalQuery").focus();
+}
+function closePopover() {
+  state.popover = "";
+  topPopover.hidden = true;
+  $("#notificationButton").setAttribute("aria-expanded", "false");
+  $("#profileButton").setAttribute("aria-expanded", "false");
+}
+function openPopover(kind) {
+  if (state.popover === kind) { closePopover(); return; }
+  closePopover();
+  state.popover = kind;
+  topPopover.hidden = false;
+  if (kind === "notifications") {
+    $("#notificationButton").setAttribute("aria-expanded", "true");
+    $("#notifyDot").hidden = !state.unread;
+    const low = ERP_DATA.products.filter(product => platforms.some(platform => stockOf(product, platform) < 15)).length;
+    const awaiting = ERP_DATA.orders.filter(order => statusOf(order) === "pending").length;
+    topPopover.innerHTML = `<div class="menu-title"><strong>通知</strong>${state.unread ? '<button class="text-button" data-read>标记已读</button>' : ""}</div>
+      <button class="menu-item" data-view="inventory" data-low="true">${icon("alert", 18)}<span><strong>库存预警</strong><small>${low ? `${low} 个商品需要补货` : "当前库存充足"}</small></span></button>
+      <button class="menu-item" data-view="orders" data-set-status="pending">${icon("clock", 18)}<span><strong>待发货订单</strong><small>${awaiting} 笔演示订单待处理</small></span></button>`;
+  } else {
+    $("#profileButton").setAttribute("aria-expanded", "true");
+    topPopover.innerHTML = `<div class="menu-title"><strong>Honala 演示工作区</strong></div>
+      <button class="menu-item" data-guide>${icon("help",18)}<span><strong>使用指南</strong><small>查看支持的模拟操作</small></span></button>
+      <button class="menu-item" data-reset>${icon("rotate",18)}<span><strong>重置演示</strong><small>恢复初始订单状态和库存</small></span></button>`;
+  }
+}
+function exportOrders() {
+  const orders = filteredOrders();
+  if (!orders.length) { toast("当前筛选结果没有订单"); return; }
+  const lines = [["订单编号", "平台", "店铺", "商品", "SKU", "数量", "原币金额", "币种", "折合人民币", "订单状态", "下单时间", "履约方式"]];
+  orders.forEach(order => {
+    const product = productsById.get(order.product);
+    lines.push([order.id, names[order.platform], order.store, product.name, product.sku, order.quantity, order.amount, order.currency, order.cny, orderStatuses[statusOf(order)], order.time, order.shipping]);
+  });
+  const csv = lines.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = "Honala-ERP-订单.csv";
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+  toast(`已导出 ${orders.length} 笔订单`);
+}
+function syncDemo() {
+  if (syncing) return;
+  syncing = true;
+  render();
+  setTimeout(() => {
+    syncing = false;
+    state.sync = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+    if (state.view === "overview") render();
+    toast("模拟同步完成 · Amazon 与 Ozon");
+  }, 620);
+}
+function toggleSeries(platform) {
+  const hide = !state.hidden.includes(platform);
+  state.hidden = hide ? [...state.hidden, platform] : state.hidden.filter(item => item !== platform);
+  $(`[data-series="${platform}"]`).setAttribute("aria-pressed", String(!hide));
+  plot();
+}
+function focusReplacement(attribute, value) {
+  const target = $(`#workspace [${attribute}="${value}"]`);
+  if (target) target.focus({ preventScroll: true });
+}
+
+document.querySelectorAll("[data-icon]").forEach(element => {
+  element.innerHTML = icon(element.dataset.icon, element.classList.contains("crumb-divider") ? 13 : 17);
+});
+$("#brandMark").innerHTML = brandLogo();
+$("#searchShortcut").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+$("#searchButton").setAttribute("aria-label", "搜索订单、商品");
+$("#searchButton").addEventListener("click", openSearch);
+$("#helpButton").addEventListener("click", () => { toggleMobile(false); openGuide(); });
+$("#notificationButton").addEventListener("click", () => openPopover("notifications"));
+$("#profileButton").addEventListener("click", () => openPopover("profile"));
+$("#mobileToggle").addEventListener("click", () => toggleMobile(!$("#sidebar").classList.contains("open")));
+$("#mobileShade").addEventListener("click", () => toggleMobile(false));
+$("#toastClose").addEventListener("click", () => { $("#toast").hidden = true; });
+overlay.addEventListener("click", () => closeOverlay());
+
+document.addEventListener("error", event => {
+  if (event.target instanceof HTMLImageElement) event.target.hidden = true;
+}, true);
+document.addEventListener("click", async event => {
+  if (!event.target.closest(".topbar") && !topPopover.hidden) closePopover();
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  const data = button.dataset;
+  if ("closeDialog" in data) { closeOverlay(); return; }
+  if ("salesKpi" in data) {
+    if (state.metric !== "sales") { state.metric = "sales"; render(); }
+    $("#trendCard").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "nearest" });
+    $('[data-metric="sales"]').focus({ preventScroll: true });
+  } else if (data.view) {
+    if (button.classList.contains("wordmark")) { state.platform = "all"; state.hidden = []; }
+    closePopover();
+    setView(data.view, { status: data.setStatus, lowOnly: data.low === "true", focus: true });
+  } else if (data.platform) {
+    setPlatform(data.platform, data.from === "sidebar");
+    if (data.from !== "sidebar") focusReplacement("data-platform", data.platform);
+  } else if ("sync" in data) {
+    syncDemo();
+  } else if (data.metric) {
+    state.metric = data.metric;
+    render();
+    focusReplacement("data-metric", data.metric);
+  } else if (data.series) {
+    toggleSeries(data.series);
+  } else if (data.order) {
+    showOrder(data.order);
+  } else if (data.product) {
+    showProduct(data.product);
+  } else if (data.status) {
+    state.status = data.status;
+    state.orderPage = 1;
+    render();
+    focusReplacement("data-status", data.status);
+  } else if (data.page) {
+    state.orderPage = Math.max(1, Number(data.page));
+    $("#orderResults").innerHTML = ordersBody();
+    focusReplacement("data-page", state.orderPage);
+  } else if (data.stockFilter) {
+    state.lowOnly = data.stockFilter === "low";
+    render();
+    focusReplacement("data-stock-filter", data.stockFilter);
+  } else if (data.storeOrders) {
+    const store = ERP_DATA.stores.find(item => item.id === data.storeOrders);
+    state.platform = store.platform;
+    setView("orders", { store: store.id, focus: true });
+  } else if ("export" in data) {
+    exportOrders();
+  } else if (data.copy) {
+    try { await navigator.clipboard.writeText(data.copy); toast("已复制订单编号"); }
+    catch { toast("复制不可用，可在详情中选中订单编号"); }
+  } else if (data.dispatch) {
+    state.dispatched[data.dispatch] = true;
+    persist();
+    render();
+    showOrder(data.dispatch);
+    toast("模拟发货完成，订单已更新");
+  } else if (data.restock) {
+    const key = `${data.productId}-${data.restock}`;
+    state.stock[key] = (Number(state.stock[key]) || 0) + 20;
+    persist();
+    render();
+    showProduct(data.productId, false);
+    $(`[data-restock="${data.restock}"]`, drawer)?.focus();
+    toast(`${names[data.restock]} 可售库存已增加 20 件`);
+  } else if ("read" in data) {
+    state.unread = false;
+    closePopover();
+    openPopover("notifications");
+    $("#notificationButton").focus();
+  } else if ("guide" in data) {
+    openGuide();
+  } else if ("reset" in data) {
+    state.dispatched = {};
+    state.stock = {};
+    state.unread = true;
+    $("#notifyDot").hidden = false;
+    persist();
+    closePopover();
+    render();
+    $("#profileButton").focus();
+    toast("已恢复初始演示数据");
+  }
+});
+document.addEventListener("input", event => {
+  if (event.target.id === "orderSearch") {
+    state.query = event.target.value;
+    state.orderPage = 1;
+    $("#orderResults").innerHTML = ordersBody();
+  } else if (event.target.id === "globalQuery") {
+    $("#globalResults").innerHTML = searchMatches(event.target.value);
+  }
+});
+document.addEventListener("change", event => {
+  const { id, value } = event.target;
+  if (!["dateRange", "platformFilter", "storeFilter", "orderSort"].includes(id)) return;
+  if (id === "dateRange") {
+    state.days = Number(value);
+    render();
+  } else if (id === "platformFilter") {
+    setPlatform(value);
+  } else {
+    if (id === "storeFilter") state.store = value;
+    if (id === "orderSort") state.orderSort = value;
+    state.orderPage = 1;
+    $("#orderResults").innerHTML = ordersBody();
+  }
+  $(`#${id}`)?.focus({ preventScroll: true });
+});
+document.addEventListener("keydown", event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+    event.preventDefault();
+    openSearch();
+    return;
+  }
+  if (event.key === "Escape") {
+    if (state.activeDialog) closeOverlay();
+    else if (state.popover) closePopover();
+    else toggleMobile(false);
+    return;
+  }
+  if (event.key === "Tab" && state.activeDialog) {
+    const scope = drawer.hidden ? modal : drawer;
+    const focusable = [...scope.querySelectorAll("button:not([disabled]), input, [tabindex='0']")];
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+    if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+  }
+  if (event.target.id === "globalQuery" && event.key === "Enter") {
+    $("#globalResults button")?.click();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

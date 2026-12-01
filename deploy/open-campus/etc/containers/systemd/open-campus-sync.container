@@ -1,0 +1,21 @@
+[Unit]
+Description=Open Campus source sync
+Wants=open-campus-api.service
+After=open-campus-api.service
+
+[Container]
+Image=localhost/campus-sync:ncut-check
+Pull=never
+ContainerName=open-campus-sync
+Network=open-campus-front.network
+DropCapability=all
+EnvironmentFile=/etc/open-campus/server.env
+Volume=open-campus-data.volume:/var/lib/open-campus
+Volume=/etc/open-campus/sources.toml:/etc/open-campus/sources.toml:ro
+
+[Service]
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

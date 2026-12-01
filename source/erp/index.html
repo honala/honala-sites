@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Honala ERP，面向 Amazon 与 Ozon 的跨境运营工作台。">
+  <title>Honala ERP · 跨境运营工作台</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="icons.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">跳至工作区</a>
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <button class="wordmark" data-view="overview" aria-label="Honala ERP 首页">
+      <span class="brand-mark" id="brandMark"></span>
+      <span><strong>Honala<span class="brand-dot">.</span></strong><small>跨境电商 ERP</small></span>
+    </button>
+    <div class="side-content">
+      <div class="nav-label">工作台</div>
+      <nav id="navPrimary"></nav>
+      <div class="nav-label platforms-label">销售渠道</div>
+      <nav id="navPlatforms" aria-label="销售渠道"></nav>
+    </div>
+    <div class="side-foot">
+      <div class="demo-card">
+        <span class="demo-orb" data-icon="layers"></span>
+        <span><strong>演示工作区</strong><small>当前使用模拟数据</small></span>
+      </div>
+      <button class="nav-link help-link" id="helpButton"><span data-icon="help"></span><span>使用指南</span></button>
+    </div>
+  </aside>
+  <button class="mobile-shade" id="mobileShade" aria-label="关闭导航" hidden></button>
+  <div class="shell">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="icon-button mobile-toggle" id="mobileToggle" aria-label="打开导航" aria-expanded="false" data-icon="menu"></button>
+        <div class="breadcrumb"><span class="crumb-home" data-icon="layout"></span><span>工作台</span><span class="crumb-divider" data-icon="chevronRight"></span><strong id="breadcrumb">运营总览</strong></div>
+      </div>
+      <div class="top-actions">
+        <button class="global-search" id="searchButton"><span data-icon="search"></span><span>搜索订单、商品</span><kbd id="searchShortcut">Ctrl K</kbd></button>
+        <span class="top-divider"></span>
+        <button class="icon-button bell-button" id="notificationButton" aria-label="查看通知" aria-expanded="false"><span data-icon="bell"></span><i id="notifyDot"></i></button>
+        <button class="profile-button" id="profileButton" aria-expanded="false" aria-label="工作区菜单"><span class="avatar">H</span><span class="account-label">Honala</span><span class="profile-chevron" data-icon="chevronDown"></span></button>
+      </div>
+      <div class="menu-popover" id="topPopover" hidden></div>
+    </header>
+    <main id="workspace" tabindex="-1"></main>
+  </div>
+  <div class="overlay" id="overlay" hidden></div>
+  <section class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></section>
+  <section class="modal" id="modal" role="dialog" aria-modal="true" aria-label="搜索与设置" hidden></section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><span class="toast-icon" data-icon="check"></span><span id="toastMessage"></span><button class="icon-button" id="toastClose" aria-label="关闭提示" data-icon="x"></button></div>
+</body>
+</html>

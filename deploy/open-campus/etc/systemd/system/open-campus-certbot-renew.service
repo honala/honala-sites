@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew the Open Campus public IP certificate
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/open-campus/certbot/bin/certbot renew --quiet --cert-name open-campus-ip --deploy-hook /etc/open-campus/tls/reload-nginx

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the Open Campus public IP certificate for renewal twice daily
+
+[Timer]
+OnCalendar=*-*-* 00,12:00:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=Open Campus Web edge
+Requires=open-campus-api.service
+After=open-campus-api.service
+PartOf=open-campus-api.service
+
+[Container]
+Image=localhost/open-campus-edge:ecs
+Pull=never
+ContainerName=open-campus-edge
+Network=open-campus-front.network
+Network=open-campus-private.network
+PublishPort=127.0.0.1:18081:8080
+DropCapability=all
+
+[Service]
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

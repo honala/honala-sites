@@ -1,0 +1,79 @@
+--- a/deploy/closed/nginx.conf
++++ b/deploy/closed/nginx.conf
+@@ -17,6 +17,7 @@
+ }
+ 
+ http {
++  include /etc/nginx/open-campus-relay.conf;
+   include /etc/nginx/mime.types;
+   default_type application/octet-stream;
+   access_log /dev/stdout;
+@@ -31,7 +32,7 @@
+   server_tokens off;
+ 
+   server {
+-    listen 80;
++    listen 8080;
+     server_name _;
+     root /srv/open-campus/web;
+     index index.html;
+@@ -46,7 +47,7 @@
+ 
+     location = /xrpc/com.atproto.repo.importRepo {
+       client_max_body_size 32m;
+-      proxy_pass http://127.0.0.1:3000;
++      proxy_pass http://open-campus-api:3000;
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+@@ -54,7 +55,7 @@
+     }
+ 
+     location /xrpc/ {
+-      proxy_pass http://127.0.0.1:3000;
++      proxy_pass http://open-campus-api:3000;
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+@@ -62,14 +63,14 @@
+     }
+ 
+     location /feeds/ {
+-      proxy_pass http://127.0.0.1:3000;
++      proxy_pass http://open-campus-api:3000;
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+     }
+ 
+     location /blobs/ {
+-      proxy_pass http://127.0.0.1:3000;
++      proxy_pass http://open-campus-api:3000;
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+@@ -89,21 +90,21 @@
+     }
+ 
+     location /.well-known/ {
+-      proxy_pass http://127.0.0.1:3000;
++      proxy_pass http://open-campus-api:3000;
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+     }
+ 
+     location /plc/ {
+-      proxy_pass http://127.0.0.1:3000;
++      proxy_pass http://open-campus-api:3000;
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+     }
+ 
+     location = /health {
+-      proxy_pass http://127.0.0.1:3000;
++      proxy_pass http://open-campus-api:3000;
+       proxy_http_version 1.1;
+       proxy_set_header Host $host;
+     }
